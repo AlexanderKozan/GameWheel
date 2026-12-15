@@ -1,0 +1,23 @@
+using System.Windows.Input;
+using GameWheel.Core;
+
+namespace GameWheelApp;
+
+public record CommandTile(string Icon, string Label, ICommand Select);
+
+public class PanelViewModel(Profile profile, bool german, Action<ushort?> finish)
+{
+    public string Title => german ? "Aktion wählen" : "Choose an action";
+    public string CancelLabel => german ? "Abbrechen" : "Cancel";
+    public ICommand Cancel { get; } = new ClickCommand(() => finish(null));
+    public CommandTile[] Tiles { get; } = profile.Commands.Select(tile =>
+        new CommandTile(tile.Icon, german ? tile.De : tile.En,
+            new ClickCommand(() => finish(Keys.Translate(tile.Key))))).ToArray();
+
+    private sealed class ClickCommand(Action click) : ICommand
+    {
+        public event EventHandler? CanExecuteChanged { add { } remove { } }
+        public bool CanExecute(object? parameter) => true;
+        public void Execute(object? parameter) => click();
+    }
+}

@@ -1,0 +1,20 @@
+GameWheel | Feedback
+
+Version (Fenstertitel / window title)
+Windows-Version / Windows version
+Maustaste und Belegung / Mouse button and mapping
+Eingabetest oder Spiel und Fenstermodus / Input test or game and window mode
+
+Was hast du ausprobiert? / What did you try?
+
+Was hast du erwartet? / What did you expect?
+
+Was ist passiert? / What happened?
+
+Welche Symbole waren unklar oder schwer zu erreichen?
+Which icons were unclear or hard to reach?
+
+Was würde die Bedienung mit einer Hand einfacher machen?
+What would make one-handed use easier?
+
+Bitte keine persönlichen Daten eintragen. / Please omit personal information.

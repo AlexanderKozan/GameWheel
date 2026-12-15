@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="GameWheelApp/GameWheelApp.csproj" />
+  <Project Path="GameWheelApp/GameWheel.App.csproj" />
+  <Project Path="GameWheel.Core/GameWheel.Core.csproj" />
+  <Project Path="GameWheel.Windows/GameWheel.Windows.csproj" />
+  <Project Path="GameWheel.Tests/GameWheel.Tests.csproj" />
 </Solution>

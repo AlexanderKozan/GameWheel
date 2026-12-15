@@ -1,0 +1,51 @@
+name: Windows test deployment
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*-alpha.*']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build, test and package
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            ./scripts/package.ps1 -Tag $env:GITHUB_REF_NAME
+          } else {
+            ./scripts/package.ps1
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GameWheel-win-x64
+          path: artifacts/*.zip*
+          if-no-files-found: error
+
+  prerelease:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: package
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: GameWheel-win-x64
+          path: dist
+      - name: Publish tester prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = (Get-ChildItem dist -File).FullName
+          gh release create "$env:GITHUB_REF_NAME" @files --repo "$env:GITHUB_REPOSITORY" --verify-tag --prerelease --title "GameWheel $env:GITHUB_REF_NAME" --notes "Windows x64. Download the GameWheel ZIP, extract all files and open README-DE.txt or README-EN.txt. Unsigned test build."
