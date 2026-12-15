@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="76" viewBox="0 0 384 76" role="img" aria-labelledby="title">
+  <title id="title">Download GameWheel for Windows x64</title>
+  <rect x="1" y="1" width="382" height="74" rx="12" fill="#07584f" stroke="#a3eddf" stroke-width="2"/>
+  <path d="M40 19v24m-10-10 10 10 10-10M24 45v10h32V45" fill="none" stroke="#a3eddf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="78" y="34" font-size="24" font-weight="700" fill="white">Download GameWheel</text>
+    <text x="79" y="57" font-size="17" fill="#d5fff5">Windows x64 · ZIP</text>
+  </g>
+</svg>
