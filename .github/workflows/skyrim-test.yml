@@ -1,0 +1,25 @@
+name: Publish Skyrim test kit
+on:
+  push:
+    tags: ['skyrim-test-1']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package the tester files and attach to the existing alpha
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          kit=GameWheel-Skyrim-test-1.zip
+          git archive --format=zip --output="$kit" HEAD:docs/skyrim START-DE.txt START-EN.txt Feedback.txt demo.json settings.json
+          unzip -t "$kit"
+          sha256sum "$kit" > "$kit.sha256"
+          gh release upload v0.1.0-alpha.1 "$kit" "$kit.sha256"

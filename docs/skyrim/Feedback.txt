@@ -1,0 +1,27 @@
+GameWheel v0.1.0-alpha.1  |  Skyrim PC  |  Test 1
+Bitte privat zurückgeben. Keine persönlichen Daten eintragen.
+Please return privately. Leave out personal information.
+
+Skyrim-Version / Skyrim edition  _________________________________
+Fenster oder randlos / Windowed or borderless  ___________________
+Geänderte Tasten oder Mods / Changed bindings or mods  ___________
+
+Je Zeile OK, Fehler oder übersprungen eintragen.
+Mark each line OK, failed or skipped.
+
+A   F8 und Eingabetest / F8 and input test                 ________
+B   Alle Felder sichtbar / All tiles visible               ________
+B   Maus frei, Kamera ruhig / Free cursor, still camera    ________
+C   Abbrechen ohne Aktion / Cancel without game action     ________
+C   Erfolgreiche Sprünge / Successful jumps                ____ / 3
+C   Kein zusätzlicher Klick / No extra in-game click       ________
+C   Steuerung wieder normal / Normal control returned      ________
+D   Inventar / Inventory    ________    Karte / Map        ________
+D   Tagebuch / Journal      ________    Magie / Magic      ________
+D   Favoriten / Favorites   ________
+
+Erstes Problem und Schritt / First problem and step
+
+Was war mit einer Hand schwer? / What was difficult with one hand?
+
+Welche Aktion fehlt dir am meisten? / Which action did you miss most?

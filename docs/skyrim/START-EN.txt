@@ -1,0 +1,65 @@
+GameWheel v0.1.0-alpha.1  |  Skyrim PC  |  First play test
+Allow about 10 minutes. Keep Feedback.txt nearby or report verbally afterwards.
+
+Can you open the panel, choose one command and return to play with one hand?
+If something goes wrong, stop there. Knowing the first failure is useful.
+
+SETUP  |  Before opening the game
+
+1. Close GameWheel and Skyrim. Extract this ZIP into a new folder.
+   It contains test files for the existing app. Keep the app installed.
+2. Open %LocalAppData%\GameWheel in File Explorer. Back up settings.json
+   and demo.json in a separate folder. If missing, run GameWheel once
+   and close it. Do not overwrite anything until you have a backup.
+3. Copy the two JSON files from this kit into %LocalAppData%\GameWheel.
+   Replace the two files there. Leave the files beside GameWheel.exe alone.
+   English is selected. For German, change "en" to "de" in settings.json.
+4. F9 can quickload in Skyrim. Avoid it throughout this test.
+   Check the game and mod bindings. If F8 is free, assign F8 to the same
+   easy-to-reach mouse button. If F8 conflicts, stop and report it.
+   Check the six keys below against your own game controls.
+
+A  |  Check the trigger outside the game
+
+Start GameWheel. Confirm the title shows v0.1.0-alpha.1 and the message
+shows F8. Select Open input test. Use the mapped mouse button.
+Choose Jump. Expect KeyUp Space above KeyDown Space, newest first.
+Reopen and click Cancel. No new Space should appear. KeyUp F8 is normal.
+If this fails, stop before starting Skyrim. Close only the test window.
+
+B  |  Check cursor control before clicking
+
+Use windowed or borderless mode. Make a separate manual save. Stand still
+in a quiet area, away from other characters and objects, with menus closed.
+Release movement and modifier buttons. Press the mapped button once.
+Expect all six tiles and Cancel. Move the mouse a short distance.
+
+STOP if the cursor is hidden, snaps back, the camera turns or the panel
+cannot be reached. Do not click. If the panel is open, press the mapped
+button again to close it. Record what you saw and skip the remaining tests.
+
+C  |  Cancel, then jump
+
+Click Cancel. Expect the panel to close without a game action. Check that
+camera control returns. Open again and select Jump. Expect one jump only.
+Stop if a click also reaches the game, a key sticks, the command is missed
+or normal control does not return. If successful, repeat Jump twice more.
+
+D  |  Optional menu checks
+
+Only try menus you can close with your existing controls. Start each check
+in normal gameplay, open GameWheel, select one tile, then close the menu
+before the next check. Stop at the first unexpected result.
+
+  Jump        Space     One jump
+  Inventory   I         Inventory opens
+  Map         M         World map opens
+  Journal     J         Quest journal opens
+  Magic       P         Magic menu opens
+  Favorites   Q         Favorites opens if an item is marked as a favorite
+
+FINISH
+
+Exit Skyrim and GameWheel. Restore the two backed-up JSON files and the
+previous mouse binding together. Complete Feedback.txt and share privately
+with the person who sent the kit. Nothing is submitted automatically.

@@ -1,0 +1,70 @@
+GameWheel v0.1.0-alpha.1  |  Skyrim am PC  |  Erster Spieltest
+Plane etwa 10 Minuten ein. Du kannst auch hinterher mündlich berichten.
+
+Kannst du das Menü mit einer Hand öffnen, eine Aktion wählen und weiterspielen?
+Falls etwas schiefgeht, hör an dieser Stelle auf. Schon der erste Fehler hilft.
+
+VORBEREITUNG  |  Vor dem Spielstart
+
+1. GameWheel und Skyrim schließen. Die ZIP-Datei in einen neuen Ordner
+   entpacken. Die vorhandene GameWheel-App wird weiterverwendet.
+2. Im Explorer %LocalAppData%\GameWheel öffnen. settings.json und demo.json
+   in einem separaten Ordner sichern. Fehlen die Dateien, GameWheel einmal
+   starten und schließen. Erst nach der Sicherung Dateien ersetzen.
+3. Beide JSON-Dateien aus dem Testpaket nach %LocalAppData%\GameWheel
+   kopieren und die vorhandenen Dateien dort ersetzen. Die Dateien neben
+   GameWheel.exe unverändert lassen. Für Deutsch in der kopierten Datei
+   settings.json "en" durch "de" ersetzen und speichern.
+4. F9 kann in Skyrim einen Spielstand laden. Beim Test bitte vermeiden.
+   Die Belegung in Skyrim und Mods prüfen. Wenn F8 frei ist, die gewohnte
+   Maustaste mit F8 belegen. Ist F8 belegt, hier aufhören und Bescheid geben.
+   Auch die sechs Tasten unten mit der eigenen Spielbelegung vergleichen.
+
+A  |  Maustaste außerhalb des Spiels prüfen
+
+GameWheel starten. Im Fenstertitel muss v0.1.0-alpha.1 stehen, im Hinweis F8.
+„Eingabetest öffnen“ anklicken. Die belegte Maustaste drücken und „Springen“
+wählen. „KeyUp Space“ sollte über „KeyDown Space“ stehen, neueste Zeile oben.
+Erneut öffnen und „Abbrechen“ anklicken. Es darf kein weiteres Space erscheinen.
+„KeyUp F8“ ist normal. Bei einem Fehler Skyrim noch nicht starten. Wenn alles
+klappt, nur das Eingabetestfenster schließen.
+
+B  |  Vor dem ersten Klick den Mauszeiger prüfen
+
+Im Fenster oder randlosen Fenster spielen. Einen eigenen manuellen Spielstand
+anlegen. An einer ruhigen Stelle mit Abstand zu Figuren und Objekten stehen
+bleiben. Alle Menüs schließen und die Bewegungstasten sowie Umschalt-, Strg-
+und Alt-Tasten loslassen. Die belegte Maustaste einmal drücken. Sind alle
+sechs Felder und „Abbrechen“ sichtbar? Die Maus ein kleines Stück bewegen.
+
+STOPP, wenn der Mauszeiger fehlt, zurückspringt, die Kamera sich dreht oder
+die Felder unerreichbar sind. Nicht klicken. Wenn GameWheel eingeblendet ist,
+dieselbe Maustaste erneut drücken. Beobachtung festhalten und Test beenden.
+
+C  |  Abbrechen und springen
+
+„Abbrechen“ anklicken. Das Menü sollte ohne Spielaktion verschwinden.
+Lässt sich die Kamera wieder steuern? Erneut öffnen und „Springen“ wählen.
+Die Figur sollte genau einmal springen. Aufhören, falls der Klick zusätzlich
+im Spiel ankommt, eine Taste hängen bleibt, die Aktion ausbleibt oder die
+Steuerung gestört ist. Bei Erfolg noch zweimal „Springen“ ausprobieren.
+
+D  |  Weitere Menüs nach Wunsch
+
+Nur Menüs testen, die du mit deiner bisherigen Belegung schließen kannst.
+Aus dem normalen Spiel heraus jeweils GameWheel öffnen, ein Feld anklicken
+und das Spielmenü wieder schließen. Beim ersten Problem aufhören.
+
+  Springen    Leertaste   Ein Sprung
+  Inventar    I           Inventar öffnet sich
+  Karte       M           Weltkarte öffnet sich
+  Tagebuch    J           Questtagebuch öffnet sich
+  Magie       P           Magiemenü öffnet sich
+  Favoriten   Q           Favoriten öffnen sich, wenn ein Favorit vorhanden ist
+
+ABSCHLUSS
+
+Skyrim und GameWheel schließen. Beide gesicherten JSON-Dateien und die alte
+Mausbelegung gemeinsam wiederherstellen. Feedback.txt ausfüllen und privat an
+die Person zurückgeben, die dir das Paket geschickt hat. Es wird nichts
+automatisch verschickt.
