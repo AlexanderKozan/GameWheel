@@ -5,9 +5,9 @@ namespace GameWheelApp;
 
 public record CommandTile(string Icon, string Label, ICommand Select);
 
-public class PanelViewModel(Profile profile, bool german, Action<ushort?> finish)
+public class PanelViewModel(Profile profile, bool german, Action<ushort?> finish, bool preview)
 {
-    public string Title => german ? "Aktion wählen" : "Choose an action";
+    public string Title => preview ? (german ? "Vorschau · Keine Eingabe" : "Preview · No input") : german ? "Aktion wählen" : "Choose an action";
     public string CancelLabel => german ? "Abbrechen" : "Cancel";
     public ICommand Cancel { get; } = new ClickCommand(() => finish(null));
     public CommandTile[] Tiles { get; } = profile.Commands.Select(tile =>

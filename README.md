@@ -1,26 +1,19 @@
 # GameWheel
 
-A local Windows accessibility prototype for selecting game commands with one hand.
+Choose game commands with one hand using a mouse button and six large tiles.
 
-[![Download GameWheel for Windows x64 (ZIP)](docs/download-windows.svg)](https://github.com/AlexanderKozan/GameWheel/releases/download/v0.1.0-alpha.1/GameWheel-v0.1.0-alpha.1-win-x64.zip)
+[![Download GameWheel for Windows x64 (ZIP)](docs/download-windows.svg)](https://github.com/AlexanderKozan/GameWheel/releases/download/v0.2.0-alpha.1/GameWheel-v0.2.0-alpha.1-win-x64.zip)
 
-[Test release v0.1.0-alpha.1](https://github.com/AlexanderKozan/GameWheel/releases/tag/v0.1.0-alpha.1) · 60.8 MB · Unsigned
+[Windows x64 · v0.2.0-alpha.1](https://github.com/AlexanderKozan/GameWheel/releases/tag/v0.2.0-alpha.1) · Unsigned test build · .NET included
 
-Extract the ZIP, open **GameWheel.exe**, then select **Open input test**.
+## Skyrim Special Edition
 
-ZIP entpacken, **GameWheel.exe** starten und **Open input test** (Eingabetest öffnen) auswählen.
+**[English test guide](docs/tester/README-EN.txt)** · **[Deutsche Testanleitung](docs/tester/README-DE.txt)** · [Feedback](docs/tester/Feedback.txt)
 
-## Skyrim play test · Skyrim-Spieltest
+Close the old app and extract the full ZIP into a new folder. Start **GameWheel.exe**, choose **Skyrim**, confirm **F8** and click **Start diagnostics**. The ZIP includes the profile and both guides. No separate kit is needed. Avoid F9 in Skyrim. Save the report before exiting even if the panel never appears. Share it privately.
 
-**[Download the Skyrim test kit / Skyrim-Testpaket herunterladen](https://github.com/AlexanderKozan/GameWheel/releases/download/v0.1.0-alpha.1/GameWheel-Skyrim-test-1.zip)**
-
-Already using GameWheel v0.1.0-alpha.1? Keep your app. Extract the kit separately and follow [START-EN](docs/skyrim/START-EN.txt). Back up your settings first. Skyrim uses **F9** for Quickload by default. Use **F8** for this test only if available.
-
-GameWheel v0.1.0-alpha.1 bleibt installiert. Das Testpaket separat entpacken und mit [START-DE](docs/skyrim/START-DE.txt) beginnen. Zuerst die Einstellungen sichern. **F9** kann in Skyrim einen Spielstand laden. **F8** nur verwenden, wenn die Taste frei ist.
+Die alte App schließen und die ZIP-Datei in einen neuen Ordner entpacken. **GameWheel.exe** starten, bei Bedarf **Deutsch** wählen, **Skyrim** auswählen, **F8** prüfen und **Diagnose starten** anklicken. Profil und Anleitungen sind enthalten. F9 in Skyrim vermeiden. Den Bericht auch dann vor dem Beenden speichern, wenn kein Menü erscheint. Bitte privat weitergeben.
 
 ## Development
 
-[Launch and test in Visual Studio](docs/Requirements.md) · [Architecture and JSON configuration](docs/Architecture.md) · [Roadmap](docs/Roadmap.md)
-
-
-[Build and distribute a test release](docs/Deployment.md)
+[Launch and acceptance checks](docs/Requirements.md) · [Architecture and diagnostics](docs/Architecture.md) · [Roadmap](docs/Roadmap.md) · [Release process](docs/Deployment.md)

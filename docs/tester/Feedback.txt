@@ -1,20 +1,25 @@
-GameWheel | Feedback
+GameWheel v0.2.0-alpha.1 | Skyrim Special Edition
+Bitte privat zurückgeben. Keine persönlichen Daten.
+Return privately. Please omit personal information.
 
-Version (Fenstertitel / window title)
-Windows-Version / Windows version
-Maustaste und Belegung / Mouse button and mapping
-Eingabetest oder Spiel und Fenstermodus / Input test or game and window mode
+Fenster oder randlos / Windowed or borderless  ____________________
+F8 verfügbar / F8 available  _____________________________________
+Vorschau sichtbar / Preview visible  ______________________________
+Eingabetest mit Space / Input test with Space  ____________________
+Editor (optional) / Notepad (optional)  ___________________________
 
-Was hast du ausprobiert? / What did you try?
+Je Modus: Menü sichtbar, kurz sichtbar, fehlt oder übersprungen?
+Mauszeiger frei? Kamera ruhig? Abbrechen und Rückkehr ins Spiel möglich?
+Per mode: Visible, flashed, absent or skipped? Free pointer? Camera still?
+Did Cancel return control?
 
-Was hast du erwartet? / What did you expect?
+A  Standard
+B  Aktives Fenster / Active overlay
+C  Bildschirmmitte / Screen-centered
 
-Was ist passiert? / What happened?
+Sprung (optional), Modus und Ergebnis / Jump (optional), mode and result
 
-Welche Symbole waren unklar oder schwer zu erreichen?
-Which icons were unclear or hard to reach?
+Erster Fehler oder ungewollte Aktion / First problem or unexpected action
 
-Was würde die Bedienung mit einer Hand einfacher machen?
-What would make one-handed use easier?
-
-Bitte keine persönlichen Daten eintragen. / Please omit personal information.
+Bitte den gespeicherten Diagnosebericht privat beifügen.
+Please include the saved diagnostic report privately.

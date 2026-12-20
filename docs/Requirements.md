@@ -26,3 +26,10 @@ Use editable JSON for game commands and separate personal preferences for activa
 - Before trying any game, check its rules and bindings. Use only a windowed or borderless target where these actions are safe. The prototype can target ordinary desktop apps too.
 
 
+
+## Milestone 2 acceptance
+
+- Verify profile switching, including existing personal commands, without replacing personal files. Check German and English launcher labels.
+- A preview selection must never generate input. In each mode verify cancellation, focus loss, a normal tap and closing the target. Active mode must suppress input if focus restoration fails.
+- Check registration conflicts and missing configuration. Start diagnostics, test the trigger and save a report. Check that events stop when recording stops and that typed text, titles and paths are absent.
+- Follow the [English](tester/README-EN.txt) or [German](tester/README-DE.txt) Special Edition test guide. The F9 checks above apply only to the demonstration profile outside Skyrim.

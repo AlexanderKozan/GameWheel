@@ -48,4 +48,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $files = (Get-ChildItem dist -File).FullName
-          gh release create "$env:GITHUB_REF_NAME" @files --repo "$env:GITHUB_REPOSITORY" --verify-tag --prerelease --title "GameWheel $env:GITHUB_REF_NAME" --notes "Windows x64. Download the GameWheel ZIP, extract all files and open README-DE.txt or README-EN.txt. Unsigned test build."
+          gh release create "$env:GITHUB_REF_NAME" @files --repo "$env:GITHUB_REPOSITORY" --verify-tag --prerelease --title "GameWheel $env:GITHUB_REF_NAME" --notes "Windows x64 | Compatibility and diagnostics. Download the GameWheel ZIP and extract to a new folder. Open README-DE.txt or README-EN.txt. Select Skyrim, check F8 and start diagnostics before testing. Three panel modes, preview, local report export and feedback form included. No separate kit needed. Unsigned alpha. Skyrim compatibility is under test."

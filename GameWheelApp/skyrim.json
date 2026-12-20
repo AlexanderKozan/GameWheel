@@ -1,0 +1,10 @@
+{
+  "commands": [
+    { "icon": "↑", "en": "Jump", "de": "Springen", "key": "Space" },
+    { "icon": "★", "en": "Favorites", "de": "Favoriten", "key": "Q" },
+    { "icon": "▦", "en": "Inventory", "de": "Inventar", "key": "I" },
+    { "icon": "◎", "en": "Map", "de": "Karte", "key": "M" },
+    { "icon": "✎", "en": "Journal", "de": "Tagebuch", "key": "J" },
+    { "icon": "✧", "en": "Magic", "de": "Magie", "key": "P" }
+  ]
+}

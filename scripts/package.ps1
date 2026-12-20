@@ -25,7 +25,7 @@ try {
     if ($LASTEXITCODE) { throw 'Publish failed' }
 
     Copy-Item docs/tester/*.txt -Destination $output -Force
-    $files = 'GameWheel.exe','settings.json','demo.json','README-DE.txt','README-EN.txt','Feedback.txt'
+    $files = 'GameWheel.exe','settings.json','demo.json','skyrim.json','README-DE.txt','README-EN.txt','Feedback.txt'
     $paths = foreach ($file in $files) { Join-Path $output $file }
     foreach ($file in $paths) {
         if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing $file" }

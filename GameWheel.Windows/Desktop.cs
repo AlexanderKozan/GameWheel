@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using GameWheel.Core;
 
 namespace GameWheel.Windows;
 
@@ -24,33 +25,54 @@ public static class Desktop
         return thread == 0 || process == 0 ? default : new(window, process, thread);
     }
 
-    public static bool Center(Target target, nint panel)
+    public static bool OwnsFocus(Target target, nint panel, OverlayMode mode) =>
+        mode == OverlayMode.Active ? panel != 0 && GetForegroundWindow() == panel : target.IsForeground;
+
+    public static bool Restore(Target target, nint panel)
     {
-        if (!target.IsForeground || !GetWindowRect(target.Handle, out var bounds) ||
-            !GetWindowRect(panel, out var size)) return false;
+        var thread = GetWindowThreadProcessId(target.Handle, out var process);
+        if (thread == 0 || thread != target.Thread || process != target.Process ||
+            GetForegroundWindow() != panel) return false;
+        SetForegroundWindow(target.Handle);
+        return target.IsForeground;
+    }
+
+    public static bool Center(Target target, nint panel, OverlayMode mode, Diagnostics log)
+    {
+        Rect bounds;
+        if (mode == OverlayMode.Screen)
+        {
+            var info = new MonitorInfo { Size = Marshal.SizeOf<MonitorInfo>() };
+            if (!GetMonitorInfoW(MonitorFromWindow(target.Handle, 2), ref info)) return false;
+            bounds = info.Monitor;
+        }
+        else if (!GetWindowRect(target.Handle, out bounds)) return false;
+
+        if (!GetWindowRect(panel, out var size)) return false;
+        log.Bounds(bounds.Width, bounds.Height);
 
         int x = bounds.Left + (bounds.Width - size.Width) / 2;
         int y = bounds.Top + (bounds.Height - size.Height) / 2;
         return SetWindowPos(panel, 0, x, y, 0, 0, 0x0015); // NOSIZE | NOZORDER | NOACTIVATE
     }
 
-    public static bool SendTap(Target target, ushort key)
+    public static PanelEvent SendTap(Target target, ushort key)
     {
-        if (!ReleasePending() || !target.IsForeground) return false;
-        SetForegroundWindow(target.Handle);
+        if (!ReleasePending()) return PanelEvent.ReleaseFailed;
+        if (!target.IsForeground) return PanelEvent.FocusLost;
         Input[] pair = [new(key, false), new(key, true)];
         // Avoid converting an ordinary tap into a shortcut.
         foreach (int modifier in new[] { 0x10, 0x11, 0x12, 0x5B, 0x5C, (int)key })
-            if (GetAsyncKeyState(modifier) < 0) return false;
+            if (GetAsyncKeyState(modifier) < 0) return PanelEvent.HeldKeyBlocked;
 
-        if (!target.IsForeground) return false;
+        if (!target.IsForeground) return PanelEvent.FocusLost;
         uint sent = SendInput(2, pair, Marshal.SizeOf<Input>());
         if (sent == 1)
         {
             pendingRelease = key;
-            ReleasePending();
+            return ReleasePending() ? PanelEvent.PartialTap : PanelEvent.ReleaseFailed;
         }
-        return sent == 2;
+        return sent == 2 ? PanelEvent.TapSubmitted : PanelEvent.TapRejected;
     }
 
     // Called synchronously on the UI thread, including on cancellation and exit.
@@ -97,7 +119,17 @@ public static class Desktop
         public nuint Extra;
     }
 
-    [DllImport("user32")] private static extern bool RegisterHotKey(nint hwnd, int id, uint modifiers, uint key);
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MonitorInfo
+    {
+        public int Size;
+        public Rect Monitor, Work;
+        public uint Flags;
+    }
+
+    [DllImport("user32")] private static extern nint MonitorFromWindow(nint hwnd, uint flags);
+    [DllImport("user32", ExactSpelling = true)] private static extern bool GetMonitorInfoW(nint monitor, ref MonitorInfo info);
+    [DllImport("user32", SetLastError = true)] private static extern bool RegisterHotKey(nint hwnd, int id, uint modifiers, uint key);
     [DllImport("user32")] private static extern bool UnregisterHotKey(nint hwnd, int id);
     [DllImport("user32")] private static extern nint GetForegroundWindow();
     [DllImport("user32")] private static extern uint GetWindowThreadProcessId(nint hwnd, out uint process);
