@@ -56,67 +56,12 @@ public static class Desktop
         return SetWindowPos(panel, 0, x, y, 0, 0, 0x0015); // NOSIZE | NOZORDER | NOACTIVATE
     }
 
-    public static PanelEvent SendTap(Target target, ushort key)
-    {
-        if (!ReleasePending()) return PanelEvent.ReleaseFailed;
-        if (!target.IsForeground) return PanelEvent.FocusLost;
-        Input[] pair = [new(key, false), new(key, true)];
-        // Avoid converting an ordinary tap into a shortcut.
-        foreach (int modifier in new[] { 0x10, 0x11, 0x12, 0x5B, 0x5C, (int)key })
-            if (GetAsyncKeyState(modifier) < 0) return PanelEvent.HeldKeyBlocked;
-
-        if (!target.IsForeground) return PanelEvent.FocusLost;
-        uint sent = SendInput(2, pair, Marshal.SizeOf<Input>());
-        if (sent == 1)
-        {
-            pendingRelease = key;
-            return ReleasePending() ? PanelEvent.PartialTap : PanelEvent.ReleaseFailed;
-        }
-        return sent == 2 ? PanelEvent.TapSubmitted : PanelEvent.TapRejected;
-    }
-
-    // Called synchronously on the UI thread, including on cancellation and exit.
-    private static ushort pendingRelease;
-
-    public static bool ReleasePending()
-    {
-        if (pendingRelease == 0) return true;
-        if (SendInput(1, [new(pendingRelease, true)], Marshal.SizeOf<Input>()) != 1)
-            return false;
-        pendingRelease = 0;
-        return true;
-    }
-
     [StructLayout(LayoutKind.Sequential)]
     private struct Rect
     {
         public int Left, Top, Right, Bottom;
         public readonly int Width => Right - Left;
         public readonly int Height => Bottom - Top;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct Input(ushort key, bool up)
-    {
-        public uint Type = 1;
-        public InputData Data = new() { Key = key, Flags = up ? 2u : 0u };
-    }
-
-    // INPUT's union must also accommodate MOUSEINPUT on both x86 and x64.
-    [StructLayout(LayoutKind.Explicit)]
-    private struct InputData
-    {
-        [FieldOffset(0)] public ushort Key;
-        [FieldOffset(4)] public uint Flags;
-        [FieldOffset(0)] public MouseInput Mouse;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct MouseInput
-    {
-        public int X, Y;
-        public uint Data, Flags, Time;
-        public nuint Extra;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -136,7 +81,4 @@ public static class Desktop
     [DllImport("user32")] private static extern bool SetForegroundWindow(nint hwnd);
     [DllImport("user32")] private static extern bool GetWindowRect(nint hwnd, out Rect rect);
     [DllImport("user32")] private static extern bool SetWindowPos(nint hwnd, nint after, int x, int y, int w, int h, uint flags);
-    [DllImport("user32")] private static extern short GetAsyncKeyState(int key);
-    [DllImport("user32")] private static extern uint SendInput(uint count, Input[] inputs, int size);
 }
-

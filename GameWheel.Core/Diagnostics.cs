@@ -1,7 +1,7 @@
 namespace GameWheel.Core;
 
 public enum OverlayMode { Standard, Active, Screen }
-public enum ProfileChoice { Demonstration, Skyrim, Personal }
+public enum ProfileChoice { Demonstration, Skyrim, Personal, DragonAge }
 
 public enum PanelEvent
 {
@@ -10,7 +10,8 @@ public enum PanelEvent
     PreviewRequested, TargetUnavailable, TestWindow, ExternalWindow,
     PanelCreated, PositionFailed, Positioned, Rendered, ActivationFailed,
     FocusLost, RestoreFailed, Restored, Cancelled, Selected, PreviewOnly,
-    Closed, HeldKeyBlocked, TapSubmitted, TapRejected, PartialTap, ReleaseFailed
+    Closed, HeldKeyBlocked, TapSubmitted, TapRejected, PartialTap, ReleaseFailed,
+    TargetVerified, ScanCodeUnavailable, KeyDown, KeyUp, CommandCancelled, WatchUnavailable
 }
 
 // Only structured application events can enter a report. No external text,
@@ -34,11 +35,30 @@ public sealed class Diagnostics
         Recording = false;
     }
 
-    public void Configuration(ProfileChoice profile, OverlayMode mode, string hotkey)
+    public void Configuration(ProfileChoice profile, OverlayMode mode, string hotkey,
+        InputPreset preset = InputPreset.Original)
     {
         Keys.Activation(hotkey);
-        Append($"{PanelEvent.Configuration} {profile} {mode} {hotkey}");
+        var timing = InputTiming.For(preset);
+        Append($"{PanelEvent.Configuration} {profile} {mode} {hotkey} {preset} " +
+            $"{timing.Method} recovery={timing.RecoveryMs}ms hold={timing.HoldMs}ms");
     }
+
+    public void Selected(Tile tile)
+    {
+        Keys.Translate(tile.Key);
+        // Personal profiles can contain arbitrary text. Only report known labels.
+        string name = tile.En switch
+        {
+            "Jump" or "Dodge" or "Interact" or "Map" or "Inventory" or "Pause" or
+            "Crouch" or "Light" or "Favorites" or "Journal" or "Magic" => tile.En,
+            _ => "Custom"
+        };
+        Append($"CommandSelected {name} key={tile.Key}");
+    }
+
+    public void Stroke(PanelEvent step, KeyStroke key, long elapsedMs) =>
+        Append($"{step} vk={key.VirtualKey} scan={key.ScanCode} elapsed={elapsedMs}ms");
 
     public void Record(PanelEvent step, int? error = null) =>
         Append(error.HasValue ? $"{step} error={error}" : step.ToString());

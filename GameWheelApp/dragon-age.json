@@ -1,0 +1,10 @@
+{
+  "commands": [
+    { "icon": "↑", "en": "Jump", "de": "Springen", "key": "F" },
+    { "icon": "↔", "en": "Dodge", "de": "Ausweichen", "key": "Space" },
+    { "icon": "✋", "en": "Interact", "de": "Benutzen", "key": "E" },
+    { "icon": "◎", "en": "Map", "de": "Karte", "key": "M" },
+    { "icon": "▦", "en": "Inventory", "de": "Inventar", "key": "I" },
+    { "icon": "Ⅱ", "en": "Pause", "de": "Pause", "key": "Esc" }
+  ]
+}

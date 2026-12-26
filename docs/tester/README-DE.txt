@@ -1,57 +1,78 @@
-GameWheel v0.2.0-alpha.1 | Skyrim Special Edition | 10 Minuten
+GameWheel v0.3.0-alpha.1  |  Dragon Age: The Veilguard am PC
+Einhandtest  |  Etwa 10–15 Minuten
 
-Ziel: Öffnet und schließt sich das Menü zuverlässig? Auch wenn nichts
-erscheint, bitte vor dem Beenden den Diagnosebericht speichern.
+Die gewohnte F8-Maustaste verwenden. Feedback.txt bereithalten oder hinterher
+mündlich berichten. Auch bei einem Fehlschlag vor dem Beenden den Bericht
+speichern.
 
-1  Vorbereitung
-Die alte GameWheel-Version schließen. Die ganze ZIP-Datei in einen neuen
-Ordner entpacken. GameWheel.exe starten. Bei einer Windows-Warnung zur
-unsignierten App bitte anhalten und beim Absender nachfragen.
-Keine Installation nötig. Keine JSON-Dateien kopieren.
-Oben auf Deutsch klicken, falls nötig. Skyrim, Standard und F8 auswählen.
-Die mit F8 belegte Maustaste verwenden. Prüfen, ob F8 im Spiel und in Mods
-frei ist. F9 vermeiden (Schnellladen). Im Hinweis muss F8 stehen. Die
-Auswahl gilt bis zum Schließen der App.
+1  Einmal einrichten
+Ältere Versionen schließen. ALLE Dateien in einen neuen Ordner entpacken.
+GameWheel.exe starten. Die Testversion ist unsigniert. Bei einer Warnung
+bitte anhalten und beim Absender nachfragen. Keine Zusatzpakete, keine
+Installation und keine Änderungen an JSON-Dateien erforderlich.
 
-2  Vergleichstest
-Diagnose starten anklicken. Das Hauptfenster bis zum Ende geöffnet lassen.
-Ist F8 nicht verfügbar, weiter zu Schritt 5.
-Menü testen anklicken und Springen wählen. Die Vorschau sendet keine Taste.
-Eingabetest öffnen anklicken. Im Testfenster die F8-Maustaste drücken und
-Springen wählen. KeyUp Space sollte über KeyDown Space stehen. KeyUp F8 ist
-normal. Nur das Eingabetestfenster schließen. Falls das Menü oder die
-Space-Einträge fehlen, weiter zu Schritt 5.
-Optional im leeren Windows-Editor dieselbe Taste testen, Abbrechen wählen
-und den Editor schließen. War das Menü sichtbar?
+Bei Bedarf oben auf Deutsch klicken. Dragon Age: The Veilguard, Aktives
+Fenster, F8 und Kompatibel wählen. Im Hinweis muss F8 stehen. Falls F8
+belegt ist, weitere GameWheel-Fenster schließen und erneut versuchen.
+Die bisherige Maus- und WASD-Belegung beibehalten.
+Menü testen anklicken und die sechs Felder prüfen.
 
-3  Drei Modi in Skyrim Special Edition testen
-Fenstermodus oder randlosen Fenstermodus verwenden. Separat manuell speichern.
-An einem ruhigen Ort mit Abstand zu anderen Figuren stehen bleiben. Spielmenüs
-schließen und Bewegungstasten loslassen. Die Diagnose weiterlaufen lassen.
-Für jeden Wechsel in GameWheel den Anzeigemodus auswählen und danach wieder
-Skyrim aktivieren. Bitte diese Reihenfolge verwenden.
-  A  Standard            Das Spiel behält den Fokus.
-  B  Aktives Fenster     Das Menü übernimmt den Fokus. Das Spiel kann pausieren.
-  C  Bildschirmmitte     Das Menü erscheint mittig auf dem Bildschirm.
+  Springen   F          Ausweichen   Space       Benutzen   E
+  Karte      M          Inventar     I           Pause      Esc
 
-Je Modus die belegte Maustaste EINMAL drücken. Zwei Sekunden warten.
-Bleibt das Menü sichtbar, blitzt es kurz auf oder erscheint es gar nicht?
-Wenn es fehlt, nicht blind klicken. In GameWheel den nächsten Modus wählen.
-Wenn es erscheint, die Maus leicht bewegen. Fehlt der Zeiger, springt er
-zurück oder dreht sich die Kamera, mit derselben Maustaste ohne Klick
-abbrechen. Sonst Abbrechen anklicken. Ist die Steuerung wieder normal?
-Bei Kontrollverlust oder einer ungewollten Aktion sofort weiter zu Schritt 5.
+Ein Feld anklicken. Die Vorschau schließt sich ohne Tastendruck.
+GameWheel einmal schließen und neu starten. Bleibt die Auswahl erhalten?
+Falls nötig, erneut auswählen und das Problem vermerken. Diagnose starten
+anklicken. Ab jetzt GameWheel geöffnet lassen. Die Aufnahme startet nur
+auf Wunsch.
 
-4  Ein Sprung nach Wunsch
-Nur in einem Modus mit freiem Zeiger und funktionierendem Abbrechen das
-Menü erneut öffnen und Springen wählen. Erwartet wird genau ein Sprung
-ohne Angriff. Bei unerwartetem Verhalten aufhören.
+2  Eingabe außerhalb des Spiels prüfen
+Eingabetest öffnen. Im Testfenster einmal die F8-Maustaste drücken und
+Springen anklicken. KeyUp F sollte über KeyDown F stehen (neueste Zeile
+oben). KeyUp F8 ist normal. Karte (M) und Inventar (I) einzeln testen.
+Nur das Testfenster schließen. In einem leeren Windows-Editor dieselben
+drei Felder jeweils mit F8 aufrufen. Erwartet wird fmi, Großschreibung
+egal. Den Text nicht speichern. Bei falschen oder fehlenden Tasten weiter
+zu Schritt 5. Falls kein Editor verfügbar ist, diesen Teil überspringen.
 
-5  Vor dem Schließen speichern
-In GameWheel Diagnose stoppen und dann Bericht speichern anklicken. Ordner
-auswählen, Dateinamen beibehalten und speichern. Die letzten 1.000 Ereignisse
-bleiben bis zum Beenden im Speicher. Der Bericht enthält Uhrzeiten, Modus,
-Auslösetaste, Fenstergröße und Ergebnisse. Keine Fenstertitel oder getippten
-Texte. Bitte den Bericht prüfen und privat mit Feedback.txt oder einer
-mündlichen Rückmeldung weitergeben. Es wird nichts automatisch verschickt.
-Danach GameWheel schließen.
+3  Eingabeprofile vergleichen
+Im randlosen Fenster außerhalb eines Kampfes auf sicherem, ebenem Boden
+testen. Vorher speichern. Das Spiel läuft bei offenem Menü weiter. Prüfen,
+ob F8 frei ist und F zum Springen dient. Wenn möglich, einmal ohne
+GameWheel springen. Nur das Eingabeprofil ändern. Die Zeiten stehen für
+Warten nach der Fokusrückgabe und Mindestdauer des Tastendrucks.
+
+  A  Kompatibel   Virtuelle Taste    150 ms / 80 ms
+  B  Original     Virtuelle Taste    Sofort wie in der letzten Testversion
+  C  Scancode     Scancode           150 ms / 80 ms
+  D  Verlängert   Scancode           300 ms / 150 ms
+
+Für jedes Eingabeprofil:
+  • Zurück ins Spiel wechseln. Bewegungstasten loslassen und stehen bleiben.
+  • F8-Maustaste drücken. Ist der Zeiger frei? Abbrechen anklicken.
+  • Wieder öffnen, einmal Springen anklicken, zwei Sekunden warten und
+    die Reaktion merken.
+  • Karte und Inventar einzeln testen, falls sie sich mit der bisherigen
+    Belegung schließen lassen. Jedes Menü vor dem nächsten Versuch schließen.
+  • In GameWheel das nächste Eingabeprofil wählen. Die Diagnose laufen lassen.
+
+Bei fehlendem Menü nicht blind klicken. Ist der Zeiger gefangen, mit der
+F8-Maustaste abbrechen. Bei ungewollter Aktion, hängender Taste, Kontrollverlust
+oder Gefahr aufhören und zu Schritt 5 wechseln. Ein zweites F8 während der
+Ausführung bricht ab. Jeder Aktion Zeit lassen.
+
+4  Zehn Versuche in Folge
+Das beste Eingabeprofil für Springen wählen. Falls keines funktioniert hat,
+weiter zu Schritt 5. Im Stand das Menü öffnen und einmal Springen anklicken.
+Landung und normale Steuerung abwarten. Bis zu zehnmal durchführen. Beim
+ersten Fehler aufhören. Bestanden sind zehn einzelne Sprünge in Folge ohne
+zusätzlichen Klick, Kamerabewegung, hängende Taste oder Kontrollverlust.
+
+5  Vor dem Beenden speichern
+In GameWheel Diagnose stoppen und dann Bericht speichern wählen. Unter dem
+vorgeschlagenen Namen lokal speichern. Nach Wunsch Feedback.txt ausfüllen.
+Der Bericht enthält die letzten GameWheel-Aktionen, simulierte Tasten, Zeiten,
+Fenstergrößen und Ergebnisse. Er enthält keine getippten Texte oder
+Fenstertitel. Nichts wird automatisch verschickt. Bitte den Bericht prüfen
+und mit den Beobachtungen privat weitergeben. Für die Rückkehr zur alten
+Version GameWheel schließen und die frühere App in ihrem Ordner öffnen.

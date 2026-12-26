@@ -21,9 +21,11 @@
                             Background="#E1F5FA" Foreground="#101E32">
                         <StackPanel>
                             <TextBlock Text="{Binding Icon}" FontFamily="Segoe UI Symbol"
-                                       TextAlignment="Center" FontSize="44"/>
+                                       TextAlignment="Center" FontSize="38"/>
                             <TextBlock Text="{Binding Label}" TextAlignment="Center"
                                        FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding Key}" TextAlignment="Center"
+                                       Foreground="#315570" FontSize="16" Margin="0,3,0,0"/>
                         </StackPanel>
                     </Button>
                 </DataTemplate>

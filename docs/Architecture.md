@@ -1,43 +1,44 @@
 # GameWheel architecture
 
-- **GameWheel.App** retains the Visual Studio WPF application, original GameWheelApp directory, namespace and startup window. The launcher handles configuration and native window messages. PanelViewModel binds localized tiles and cancel to ICommand. Window code handles WPF lifecycle, positioning requests and event display. The test window keeps up to 200 events in memory and observes only its own routed events.
-- **GameWheel.Core** is platform-independent .NET 10. System.Text.Json validates required fields and rejects unknown properties. Key translation uses a small allowlist of virtual-key values.
-- **GameWheel.Windows** isolates user32 calls and native layout. The UI thread owns the hotkey and input lifecycle.
-- **GameWheel.Tests** targets Core with xUnit and loads the same demo file as the app. It does not generate desktop input.
+- **GameWheel.App** hosts the WPF launcher, localized view models, panel, event viewer and diagnostics controls. InputController drives a single pending selection on the dispatcher thread. The input test displays at most 200 events routed to its own window.
+- **GameWheel.Core** validates JSON, translates supported keys, defines preferences and preset timing, sequences input against an abstract target and formats diagnostic events.
+- **GameWheel.Windows** manages foreground identity, hotkey registration, panel placement, keyboard layout and SendInput. No code is loaded into the game.
+- **GameWheel.Tests** uses xUnit, a simulated clock and an in-memory input target. Automated tests never send desktop input.
 
-## Configuration
+## Profiles and preferences
 
-At startup the app copies missing settings.json and demo.json files from beside GameWheel.exe to %LocalAppData%\GameWheel. Edit the personal copies while the app is closed. Debug and packaged builds share these files. Existing files, including invalid ones, survive updates. To reset one file, rename its personal copy and restart. Back up any custom files from an older prototype before upgrading and copy them into the personal folder. The JSON files under GameWheelApp are distribution defaults.
+The bundled demo.json, skyrim.json and dragon-age.json beside the executable provide each built-in profile. The Personal option reads %LocalAppData%\GameWheel\demo.json. Personal files are seeded only when missing. Use six ordered entries with short icon, en and de strings. Valid keys are A–Z, 0–9, Space and Esc. The Dragon Age keys are F, Space, E, M, I and Esc. Commands are single presses. A sustained ability-wheel action is outside this release.
 
-| File | Fields |
-| --- | --- |
-| settings.json | hotkey is F1 through F11, default F9. language is en or de. |
-| demo.json | commands is an ordered array of exactly six objects. Each needs nonblank icon, en and de text plus a key of A–Z, 0–9 or Space. |
+Earlier installations keep settings.json and demo.json. Without preferences.json the launcher reads the legacy language (en/de) and hotkey (F1–F11, initially F9), and selects Personal when its commands differ from the demo. The first successful change creates %LocalAppData%\GameWheel\preferences.json by replacing a temporary file. This stores the last working profile, panel mode, preset, hotkey and language. It takes precedence over legacy settings on restart. To reset, close the app and rename preferences.json. The launcher warns if it cannot restore or save preferences.
 
-Use short labels and a single supported symbol per icon. Names and values are case-sensitive. Activation keys are separate from command keys to prevent recursive activation. Registration conflicts disable the hotkey and appear in the launcher.
+Selecting Dragon Age sets Active and Compatible, and switches F9 to F8. Other mapped keys are retained. Reloading a saved selection preserves any later mode, hotkey or preset changes. Skyrim reserves F9 for Quickload and substitutes F8. Check game bindings before testing. No profile automatically identifies a game.
 
-## Session controls
+## Focus and keyboard sequence
 
-The launcher loads Demonstration and Skyrim from demo.json and skyrim.json beside the executable. Personal reads the existing per-user demo.json, including older test-kit edits. A differing personal profile starts selected. The launcher never overwrites that profile. Selection, language, hotkey and panel mode changes apply to the running session. Choosing Skyrim replaces F9 with F8 to avoid Quickload. Check custom bindings before use. The hotkey is reserved globally and registration failure disables activation.
+RegisterHotKey disables repeat. On WM_HOTKEY the app captures the foreground HWND, process ID and thread ID. Standard and Screen keep the target focused. Standard and Active use the target rectangle. Screen uses the nearest monitor. Active temporarily focuses the panel, then requests focus for the original target only while the panel owns focus and the identity still matches. A 75 ms panel timer cancels on observed focus loss.
 
-## Diagnostic report
+A preview never sends input. After a selection, focus verification and panel closure, the app can run exactly one command. A monotonic clock measures minimum delays, with the hold interval beginning at actual down submission. A dispatcher timer checks for completion at roughly 10 ms intervals. Normal scheduling can lengthen either delay.
 
-Recording starts only on request. The UI thread appends timestamped structured events to a bounded in-memory queue (1,000 entries). Stop pauses capture. Restart appends until exit. Save writes a snapshot to a chosen text file. No process names, paths, window titles, keyboard events from the test window or typed text enter the log. The configured activation key, dimensions, mode, profile category and app version are included.
+| Preset | Method | Recovery | Hold |
+| --- | --- | ---: | ---: |
+| Original | Virtual key | 0 ms | Single down/up batch |
+| Compatible | Virtual key | 150 ms | 80 ms |
+| Scan code | Scan code | 150 ms | 80 ms |
+| Extended | Scan code | 300 ms | 150 ms |
 
-- HotkeyRegistered describes the configured state at recording start or a configuration change. Without HotkeyReceived after a reported attempt, check the mapping and hotkey delivery.
-- ExternalWindow indicates a captured target outside the launcher and input test. No game is identified automatically.
-- Rendered and Positioned describe WPF and window manager results. Check visibility with the tester. Bounds describes the target or monitor at each placement.
-- FocusLost or RestoreFailed prevents sending input. TapSubmitted means Windows accepted the pair. Only the tester can verify the game's response.
+KeyboardTarget uses the target thread's keyboard layout and MapVirtualKeyExW for scan-code presets. Translation failure blocks the press. It retains the same scan code for key-up. A temporary out-of-process foreground event listener flags target changes during delivery. If registration fails, the timer still checks foreground identity. An already pressed command key or held modifier blocks input. The Windows boundary rechecks identity before every down or batch.
 
-## Focus and input
+A second trigger, configuration change, focus loss or normal shutdown cancels pending input. Once a down event has been accepted, cancellation sends only its matching up, even if focus moved. An incomplete batch triggers immediate cleanup. Failed releases block new commands while retries occur. Shutdown makes bounded synchronous attempts. Windows may reject events across privilege boundaries, including cleanup. Forced process termination cannot guarantee release.
 
-RegisterHotKey disables auto-repeat. On WM_HOTKEY the launcher captures the foreground HWND, process ID and thread ID. Standard and Screen use ShowActivated=false, nonfocusable buttons and MA_NOACTIVATE so the target keeps focus. Standard and Active center on the window. Screen uses the nearest monitor rectangle. Active takes focus after positioning and has its own taskbar entry. It attempts to restore the captured window only while the panel owns focus and the original identity still matches. A 75 ms timer cancels on observed foreground loss.
+## Reading a report
 
-A preview never submits input. A real selection requires the expected foreground owner and verified target. After closing the panel the app verifies target identity again immediately before SendInput. A held modifier or already pressed command key blocks the tap. The launcher reports failures. A single batch submits down and up. A partial insertion triggers an immediate release attempt, retried on cancellation, next send and shutdown. Cleanup releases only a pending generated key.
+Diagnostics are opt-in. The last 1,000 structured events remain in memory until exit. Stop pauses capture, restart appends and Save writes a local snapshot. Reports omit window titles, process names, arbitrary profile labels and typed text. Input-test contents are separate. Review reports before sharing.
+
+- Configuration records profile category, mode, configured hotkey, preset, method and requested timing. HotkeyRegistered describes the current state. HotkeyReceived indicates delivery.
+- TestWindow and ExternalWindow distinguish target categories. Rendered and Positioned describe local operations. Only the tester can confirm visibility.
+- CommandSelected records an allowlisted action or Custom and the configured output key. KeyDown and KeyUp record accepted events, numeric virtual key, scan code (zero for virtual input) and elapsed milliseconds since sequence creation. A batch shares one submission.
+- FocusLost, RestoreFailed, CommandCancelled and HeldKeyBlocked help explain missing commands. TapSubmitted means Windows accepted the events. It cannot establish an in-game result. ReleaseFailed warrants ending the test and reviewing the report.
 
 ## Limitations
 
-- Foreground verification and SendInput cannot be atomic. A very brief focus change can escape polling. Windows may block injection across privilege levels, including cleanup. An accepted input batch does not guarantee the game processed it.
-- The focused game can keep responding to physical input. Cursor capture, raw input, exclusive fullscreen and games that ignore short virtual-key taps can prevent use. No cursor unlock or game pause is attempted.
-- The fixed 646 × 460 WPF panel can extend beyond small or partly off-screen windows. It does not follow a moving window. Mixed-DPI layouts and long custom labels need testing.
-- The application has no automatic game recognition. Use the trigger only when the intended target is active. Diagnostic event names and system error details may remain in English.
+Foreground checks and SendInput cannot be atomic. A very brief window switch can escape observation. A game can ignore simulated events, retain cursor capture, keep responding to controls or continue running while unfocused. GameWheel never pauses a game automatically. Test windowed or borderless games only. The fixed 646 × 460 panel does not track a moving window. Small or partly off-screen windows and mixed DPI layouts require testing.

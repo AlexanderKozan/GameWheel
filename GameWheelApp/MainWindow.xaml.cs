@@ -13,6 +13,7 @@ namespace GameWheelApp;
 public partial class MainWindow : Window
 {
     private readonly Diagnostics log = new();
+    private readonly InputController input;
     private readonly string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GameWheel");
     private LauncherViewModel labels = new(false);
     private Profile? profile;
@@ -26,15 +27,19 @@ public partial class MainWindow : Window
 
     private OverlayMode Mode => (OverlayMode)Modes.SelectedIndex;
     private ProfileChoice Choice => (ProfileChoice)Profiles.SelectedIndex;
+    private InputPreset Preset => (InputPreset)Presets.SelectedIndex;
     private string Hotkey => (string)Hotkeys.SelectedItem;
+    private Preferences Selection => new(Choice, Mode, Preset, Hotkey, german ? "de" : "en");
     private string T(string en, string de) => labels.Text(en, de);
 
     public MainWindow()
     {
+        input = new(log, Completed);
         InitializeComponent();
         var version = typeof(MainWindow).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
         Title = $"GameWheel v{version.Split('+')[0]}";
         Application.Current.ShutdownMode = ShutdownMode.OnMainWindowClose;
+        Application.Current.Exit += (_, _) => input.Dispose();
     }
 
     private static bool FileError(Exception e) =>
@@ -46,6 +51,24 @@ public partial class MainWindow : Window
         handle = new WindowInteropHelper(this).Handle;
         source = HwndSource.FromHwnd(handle);
         source.AddHook(HandleMessage);
+        var preferences = LoadPreferences();
+        german = preferences.Language == "de";
+        Hotkeys.ItemsSource = Enumerable.Range(1, 11).Select(i => $"F{i}").ToArray();
+        Hotkeys.SelectedItem = preferences.Hotkey;
+        SetLanguage(preferences, false);
+    }
+
+    private Preferences LoadPreferences()
+    {
+        if (File.Exists(Path.Combine(folder, "preferences.json")))
+        {
+            try { return Preferences.Read(folder); }
+            catch (Exception error) when (FileError(error))
+            {
+                Warn(T("Preferences unreadable. Using previous defaults.", "Einstellungen nicht lesbar. Bisherige Vorgaben aktiv."));
+            }
+        }
+        // Older versions share the two legacy files. Leave both untouched.
         string key = "F9";
         var choice = ProfileChoice.Demonstration;
         try
@@ -64,45 +87,67 @@ public partial class MainWindow : Window
         }
         catch (Exception error) when (FileError(error)) { choice = ProfileChoice.Personal; }
 
-        Hotkeys.ItemsSource = Enumerable.Range(1, 11).Select(i => $"F{i}").ToArray();
-        Hotkeys.SelectedItem = key;
-        SetLanguage(choice, OverlayMode.Standard);
+        return new(choice, OverlayMode.Standard, InputPreset.Original, key, german ? "de" : "en");
     }
 
     private Profile ReadProfile(ProfileChoice choice) => Configuration.ReadProfile(choice switch
     {
         ProfileChoice.Personal => PersonalFiles.Read(AppContext.BaseDirectory, folder, "demo.json"),
         ProfileChoice.Skyrim => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "skyrim.json")),
+        ProfileChoice.DragonAge => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "dragon-age.json")),
         _ => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "demo.json"))
     });
 
-    private void SetLanguage(ProfileChoice choice, OverlayMode mode)
+    private void SetLanguage(Preferences preferences, bool persist)
     {
         updating = true;
         DataContext = labels = new(german);
         LanguageButton.Content = german ? "English" : "Deutsch";
-        Profiles.SelectedIndex = (int)choice;
-        Modes.SelectedIndex = (int)mode;
+        // WPF may defer inherited bindings during SourceInitialized. Populate
+        // all three lists before reading their selected indices in Configure.
+        Profiles.ItemsSource = labels.Profiles;
+        Modes.ItemsSource = labels.Modes;
+        Presets.ItemsSource = labels.Presets;
+        Profiles.SelectedIndex = (int)preferences.Profile;
+        Modes.SelectedIndex = (int)preferences.Mode;
+        Presets.SelectedIndex = (int)preferences.Preset;
         updating = false;
-        Configure();
+        Configure(persist);
     }
 
     private void SwitchLanguage(object sender, RoutedEventArgs e)
     {
         german = !german;
         test?.Close();
-        SetLanguage(Choice, Mode);
+        SetLanguage(Selection, true);
     }
 
     private void Changed(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
     {
-        if (updating || Profiles.SelectedIndex < 0 || Modes.SelectedIndex < 0 || Hotkeys.SelectedIndex < 0) return;
+        if (updating || Profiles.SelectedIndex < 0 || Modes.SelectedIndex < 0 ||
+            Presets.SelectedIndex < 0 || Hotkeys.SelectedIndex < 0) return;
         if (sender == Hotkeys) invalidSettings = false;
-        Configure();
+        if (sender == Profiles)
+        {
+            var defaults = Selection.SelectProfile(Choice);
+            updating = true;
+            Modes.SelectedIndex = (int)defaults.Mode;
+            Presets.SelectedIndex = (int)defaults.Preset;
+            Hotkeys.SelectedItem = defaults.Hotkey;
+            updating = false;
+        }
+        Configure(true);
     }
 
-    private void Configure()
+    private void Warn(string message)
     {
+        SettingsWarning.Text = message;
+        SettingsWarning.Visibility = Visibility.Visible;
+    }
+
+    private void Configure(bool persist)
+    {
+        input.Cancel();
         panel?.Cancel();
         if (Choice == ProfileChoice.Skyrim && Hotkey == "F9")
         {
@@ -114,6 +159,7 @@ public partial class MainWindow : Window
         catch (Exception error) when (FileError(error)) { profile = null; }
         Preview.IsEnabled = profile != null;
         Hint.Text = labels.ModeHint(Mode);
+        Timing.Text = labels.TimingHint(Preset);
         if (registered != null && (registered != Hotkey || profile == null))
         {
             Desktop.Unregister(handle);
@@ -127,11 +173,24 @@ public partial class MainWindow : Window
         RecordConfiguration();
         ShowStatus();
         UpdateDiagnostics();
+        if (persist && registered != null)
+        {
+            try
+            {
+                Selection.Save(folder);
+                SettingsWarning.Visibility = Visibility.Collapsed;
+            }
+            catch (Exception error) when (FileError(error))
+            {
+                Warn(T("Changes apply only to this session. Saving failed.",
+                    "Speichern fehlgeschlagen. Änderungen gelten nur für diese Sitzung."));
+            }
+        }
     }
 
     private void RecordConfiguration()
     {
-        log.Configuration(Choice, Mode, Hotkey);
+        log.Configuration(Choice, Mode, Hotkey, Preset);
         if (invalidSettings) log.Record(PanelEvent.SettingsInvalid);
         if (profile == null) log.Record(PanelEvent.ProfileInvalid);
         if (registered != null) log.Record(PanelEvent.HotkeyRegistered);
@@ -152,7 +211,8 @@ public partial class MainWindow : Window
         if (registered == null || message != Desktop.HotkeyMessage || w != Desktop.HotkeyId) return 0;
         handled = true;
         log.Record(PanelEvent.HotkeyReceived);
-        if (panel != null) panel.Cancel();
+        if (input.Busy) input.Cancel();
+        else if (panel != null) panel.Cancel();
         else if (!saving) OpenPanel(false);
         UpdateDiagnostics();
         return 0;
@@ -162,7 +222,7 @@ public partial class MainWindow : Window
 
     private void OpenPanel(bool preview)
     {
-        if (panel != null || profile == null) return;
+        if (panel != null || profile == null || input.Busy) return;
         if (preview) log.Record(PanelEvent.PreviewRequested);
         var target = Desktop.Capture();
         if (!target.IsForeground || (preview && target.Handle != handle))
@@ -178,15 +238,24 @@ public partial class MainWindow : Window
         if (!preview)
             log.Record(test != null && new WindowInteropHelper(test).Handle == target.Handle
                 ? PanelEvent.TestWindow : PanelEvent.ExternalWindow);
-        panel = new PanelWindow(profile, german, target, Mode, log, preview, result =>
+        var preset = Preset;
+        panel = new PanelWindow(profile, german, target, Mode, log, preview, (result, tile) =>
         {
             panel = null;
-            ShowStatus();
-            if (result is not (PanelEvent.Cancelled or PanelEvent.TapSubmitted or PanelEvent.PreviewOnly))
-                Status.Text = T("Panel interrupted. Check diagnostics.", "Vorgang unterbrochen. Diagnose prüfen.");
-            UpdateDiagnostics();
+            if (tile != null) input.Start(target, tile, preset);
+            else Completed(result);
         });
         panel.Show();
+    }
+
+    private void Completed(PanelEvent result)
+    {
+        ShowStatus();
+        if (result == PanelEvent.ReleaseFailed && input.Busy)
+            Status.Text = T("Key release failed. Retrying…", "Taste konnte nicht freigegeben werden. Neuer Versuch…");
+        else if (result is not (PanelEvent.Cancelled or PanelEvent.CommandCancelled or PanelEvent.TapSubmitted or PanelEvent.PreviewOnly))
+            Status.Text = T("Command interrupted. Check diagnostics.", "Vorgang unterbrochen. Diagnose prüfen.");
+        UpdateDiagnostics();
     }
 
     private void ToggleRecording(object sender, RoutedEventArgs e)
@@ -244,10 +313,10 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        input.Dispose();
         if (registered != null) Desktop.Unregister(handle);
         source?.RemoveHook(HandleMessage);
         panel?.Cancel();
-        Desktop.ReleasePending();
         base.OnClosed(e);
     }
 }

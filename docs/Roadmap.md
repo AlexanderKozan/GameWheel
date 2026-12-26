@@ -2,14 +2,18 @@
 
 ## Milestone 1 — Technical proof of concept
 
-The prototype covers a configurable trigger, six JSON commands, a localized grid, cancellation, foreground verification and a local event viewer. See [manual acceptance checks](Requirements.md#manual-acceptance-checks).
+Configurable activation, a grid of six localized JSON commands, foreground checks, cancellation and a local input window.
 
 ## Milestone 2 — Compatibility and diagnostics
 
-The second alpha adds manual profile selection, a harmless preview, three panel modes and opt-in export of local diagnostic events. The previous build's panel was not visible during a Skyrim Special Edition test. The cause remains unknown.
+Manual profile selection, three panel modes and optional local reports. Active overlay allowed a free pointer in Dragon Age: The Veilguard. The previous play test did not establish command delivery. Compatibility with Skyrim remains open.
 
-## Next validation work
+## Milestone 3 — Reliable game input
 
-Use the [tester guide](tester/README-EN.txt) with Skyrim Special Edition. Compare hotkey receipt, placement and focus across the three modes. If a panel is usable, test a single jump and check for an extra mouse action. Compare the report with what the tester actually saw. A recorded render does not establish visibility.
+Dragon Age bindings, saved settings, virtual-key and scan-code presets, generated command timing and cancellation during recovery or hold. See [architecture](Architecture.md) and [test instructions](tester/README-EN.txt).
 
-Investigate the earliest failed step before changing command timing or cursor handling. The original edition's keyboard issue is separate. Automatic game recognition, graphical profile editing, macros and controller emulation remain out of scope.
+The in-game milestone is pending validation. Compare each preset with a verified physical action in a quiet location. Use the best working preset for ten consecutive single jumps. Record extra clicks, missed actions and control loss. Do not infer in-game success from Windows submission alone.
+
+## Later work
+
+Review the earliest failing stage and the tester's preferred response speed before changing defaults. Automatic game detection, a graphical profile editor, sustained commands, macros and controller emulation remain outside this release.

@@ -3,7 +3,7 @@
   <PropertyGroup>
     <AssemblyName>GameWheel</AssemblyName>
     <RootNamespace>GameWheelApp</RootNamespace>
-    <Version>0.2.0-alpha.1</Version>
+    <Version>0.3.0-alpha.1</Version>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
@@ -14,6 +14,6 @@
   <ItemGroup>
     <ProjectReference Include="../GameWheel.Windows/GameWheel.Windows.csproj" />
     <ProjectReference Include="../GameWheel.Core/GameWheel.Core.csproj" />
-    <None Update="demo.json;skyrim.json;settings.json" ExcludeFromSingleFile="true" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="demo.json;skyrim.json;dragon-age.json;settings.json" ExcludeFromSingleFile="true" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

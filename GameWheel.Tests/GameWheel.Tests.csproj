@@ -11,5 +11,6 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
     <None Include="../GameWheelApp/demo.json" Link="demo.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../GameWheelApp/skyrim.json" Link="skyrim.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../GameWheelApp/dragon-age.json" Link="dragon-age.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

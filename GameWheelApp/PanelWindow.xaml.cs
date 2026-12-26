@@ -13,13 +13,13 @@ public partial class PanelWindow : Window
     private readonly OverlayMode mode;
     private readonly Diagnostics log;
     private readonly bool preview;
-    private readonly Action<PanelEvent> completed;
+    private readonly Action<PanelEvent, Tile?> completed;
     private nint handle;
     private bool finished;
     private bool ready;
 
     public PanelWindow(Profile profile, bool german, Target target, OverlayMode mode,
-        Diagnostics log, bool preview, Action<PanelEvent> completed)
+        Diagnostics log, bool preview, Action<PanelEvent, Tile?> completed)
     {
         this.target = target;
         this.mode = mode;
@@ -84,14 +84,15 @@ public partial class PanelWindow : Window
     }
 
     public void Cancel() => Finish(null);
-    private void Finish(ushort? key) => Finish(key, key.HasValue ? PanelEvent.Selected : PanelEvent.Cancelled);
+    private void Finish(Tile? tile) => Finish(tile, tile != null ? PanelEvent.Selected : PanelEvent.Cancelled);
 
-    private void Finish(ushort? key, PanelEvent reason)
+    private void Finish(Tile? tile, PanelEvent reason)
     {
         if (finished) return;
         finished = true;
         watch.Stop();
         log.Record(reason);
+        if (tile != null && !preview) log.Selected(tile);
         bool owned = ready && OwnsFocus;
         bool verified = owned && target.IsForeground;
         if (owned && mode == OverlayMode.Active)
@@ -102,13 +103,16 @@ public partial class PanelWindow : Window
 
         Close();
         var result = reason;
-        if (OverlayPolicy.CanSubmit(preview, key.HasValue, owned, verified))
-            result = Desktop.SendTap(target, key!.Value);
-        else if (key.HasValue)
+        if (OverlayPolicy.CanSubmit(preview, tile != null, owned, verified))
+        {
+            completed(PanelEvent.Selected, tile);
+            return;
+        }
+        if (tile != null)
             result = preview ? PanelEvent.PreviewOnly : owned ? PanelEvent.RestoreFailed : PanelEvent.FocusLost;
-        if (!Desktop.ReleasePending()) result = PanelEvent.ReleaseFailed;
+
         if (result != reason) log.Record(result);
-        completed(result);
+        completed(result, null);
     }
 
     protected override void OnClosed(EventArgs e)
@@ -118,7 +122,7 @@ public partial class PanelWindow : Window
         if (!finished)
         {
             finished = true;
-            completed(Desktop.ReleasePending() ? PanelEvent.Cancelled : PanelEvent.ReleaseFailed);
+            completed(PanelEvent.Cancelled, null);
         }
         base.OnClosed(e);
     }

@@ -55,7 +55,8 @@ public static class Keys
     public static ushort Translate(string key) => key switch
     {
         "Space" => 0x20,
+        "Esc" => 0x1B,
         [>= 'A' and <= 'Z'] or [>= '0' and <= '9'] => key[0],
-        _ => throw new InvalidDataException("key (A–Z / 0–9 / Space)")
+        _ => throw new InvalidDataException("key (A–Z / 0–9 / Space / Esc)")
     };
 }
