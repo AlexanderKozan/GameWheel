@@ -1,10 +1,16 @@
 {
+  "defaults": { "mode": "Active", "preset": "ScanCode", "hotkey": "F8" },
+  "categories": [
+    { "icon": "↔", "en": "Movement", "de": "Bewegung", "slots": [1, 2] },
+    { "icon": "✋", "en": "Actions", "de": "Aktionen", "slots": [3, 6] },
+    { "icon": "▦", "en": "Menus", "de": "Menüs", "slots": [4, 5] }
+  ],
   "commands": [
     { "icon": "↑", "en": "Jump", "de": "Springen", "key": "F" },
     { "icon": "↔", "en": "Dodge", "de": "Ausweichen", "key": "Space" },
     { "icon": "✋", "en": "Interact", "de": "Benutzen", "key": "E" },
     { "icon": "◎", "en": "Map", "de": "Karte", "key": "M" },
     { "icon": "▦", "en": "Inventory", "de": "Inventar", "key": "I" },
-    { "icon": "Ⅱ", "en": "Pause", "de": "Pause", "key": "Esc" }
+    { "icon": "Ⅱ", "en": "Pause", "de": "Pause", "key": "Esc", "confirm": true }
   ]
 }

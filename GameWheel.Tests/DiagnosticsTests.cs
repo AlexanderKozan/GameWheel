@@ -6,6 +6,31 @@ namespace GameWheel.Tests;
 public class DiagnosticsTests
 {
     [Fact]
+    public void ComparisonSeparatesLayoutsAndExcludesPracticeAndCancellation()
+    {
+        var log = new Diagnostics();
+        log.ChoiceTime(CommandLayout.Grid, PanelEvent.ExternalWindow, PanelEvent.Selected, 10);
+        log.Start();
+        log.Layout(new(CommandLayout.Wheel));
+        log.ChoiceTime(CommandLayout.Wheel, PanelEvent.PreviewRequested, PanelEvent.Selected, 5);
+        log.ChoiceTime(CommandLayout.Wheel, PanelEvent.TestWindow, PanelEvent.Selected, 6);
+        log.ChoiceTime(CommandLayout.Grid, PanelEvent.ExternalWindow, PanelEvent.Cancelled, 7);
+        log.ChoiceTime(CommandLayout.Grid, PanelEvent.ExternalWindow, PanelEvent.Selected, 1000);
+        log.ChoiceTime(CommandLayout.Grid, PanelEvent.ExternalWindow, PanelEvent.Selected, 501);
+        log.ChoiceTime(CommandLayout.Wheel, PanelEvent.ExternalWindow, PanelEvent.Selected, 550);
+        log.Stop();
+        log.ChoiceTime(CommandLayout.Wheel, PanelEvent.ExternalWindow, PanelEvent.Selected, 2);
+        Assert.Equal((2, 750.5), log.Summary(CommandLayout.Grid));
+        Assert.Equal((1, 550.0), log.Summary(CommandLayout.Wheel));
+        Assert.Contains("External choices Grid count=2 median=750.5ms", log.Report());
+        Assert.Contains("Layout Wheel placement=Automatic", log.Report());
+        Assert.Contains("Choice Wheel TestWindow Selected elapsed=6ms", log.Report());
+        log.Start();
+        for (int i = 0; i < Diagnostics.Limit; i++) log.Record(PanelEvent.Rendered);
+        Assert.Equal(0, log.Summary(CommandLayout.Grid).Count);
+    }
+
+    [Fact]
     public void OnlyRecordsWithinOptInIntervals()
     {
         var log = new Diagnostics();

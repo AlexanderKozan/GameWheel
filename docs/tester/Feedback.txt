@@ -1,30 +1,51 @@
-GameWheel v0.3.0-alpha.1  |  Dragon Age: The Veilguard
-Please return privately. Bitte privat zurückgeben.
+GameWheel v0.4.0-alpha.1  |  Dragon Age: The Veilguard  |  PC
+Grid vs Wheel  /  Raster oder Rad
 
-Settings retained after restart? / Auswahl nach Neustart erhalten? _______
-Panel and Cancel work? / Menü und Abbrechen funktionieren? ______________
-Input test keys / Tasten im Eingabetest  Jump ___  Map ___  Inventory ___
-Notepad text / Text im Editor (fmi?) ___________________________________
-Normal jump without GameWheel / Sprung ohne GameWheel ___________________
+Answer verbally or fill in what you can. A partial test is useful.
+Mündlich oder schriftlich, auch einzelne Beobachtungen helfen.
 
-Enter OK, missed, extra action or skipped.
-OK, keine Reaktion, Zusatzaktion oder übersprungen eintragen.
+SETUP  /  EINSTELLUNGEN
+Active overlay · F8 · Scan code · 150 / 80 ms · Borderless
+Aktives Fenster · F8 · Scancode · 150 / 80 ms · Randlos
+Any differences?  /  Abweichungen?
+Settings remembered after restart?  /  Nach Neustart gespeichert?
+Input test F, M, I and Cancel OK?  /  Eingabetest F, M, I und Abbruch OK?
+    Grid / Raster ____      Wheel / Rad ____
 
-Preset / Eingabeprofil    Jump / Sprung    Map / Karte    Inventory / Inventar
+GAME  /  SPIEL
+Count correct single actions. Use – for skipped. Cancel = no action.
+Richtige Einzelaktionen zählen. Ausgelassen = –. Abbruch = keine Aktion.
 
-A  Compatible / Kompatibel  __________      __________     __________
-B  Original                 __________      __________     __________
-C  Scan code / Scancode     __________      __________     __________
-D  Extended / Verlängert    __________      __________     __________
+Round / Runde      Cancel      Jump       Map       Inventory     Extra clicks
+                   Abbruch     Springen   Karte     Inventar      Zusatzklicks
+1  Grid  / Raster    __/1        __/3       __/1        __/1           __
+2  Wheel / Rad       __/1        __/3       __/1        __/1           __
+                         Break  /  Pause
+3  Wheel / Rad       __/1        __/3       __/1        __/1           __
+4  Grid  / Raster    __/1        __/3       __/1        __/1           __
 
-Best preset / Bestes Eingabeprofil _____________________________________
-Consecutive single jumps / Einzelne Sprünge in Folge ______________ / 10
-Any unwanted click, camera movement, stuck key or loss of control?
-Ungewollter Klick, Kamerabewegung, hängende Taste oder Kontrollverlust?
+Any wrong command, camera movement, lost focus or stuck key? Which round?
+Falscher Befehl, Kamerabewegung, Fokusverlust oder hängende Taste? Wann?
 
-First failure and what happened / Erster Fehler und Beobachtung
+COMFORT  /  BEDIENUNG
+1 = difficult / schwierig    3 = OK    5 = easy / leicht
+                                             Grid / Raster    Wheel / Rad
+Find pointer / Zeiger finden                      __              __
+Recognize icons / Symbole erkennen                __              __
+Read labels / Beschriftung lesen                  __              __
+Reach targets / Ziele erreichen                   __              __
+Cancel quickly / Schnell abbrechen                __              __
+One-handed comfort / Einhändiger Komfort          __              __
+Stay aware of game / Spiel im Blick behalten      __              __
 
-Which selection felt easiest? / Welche Einstellung war am angenehmsten?
+Which felt faster?  /  Was fühlte sich schneller an?
+Which felt less tiring?  /  Was war weniger anstrengend?
+Which would you use tomorrow and why?  /  Welche Variante würdest du wählen?
+Hardest action or direction?  /  Schwierigster Befehl oder Richtung?
+One change you would like  /  Dein wichtigster Änderungswunsch
 
-Please include the saved report privately. Omit personal details.
-Bitte den gespeicherten Bericht privat beifügen. Keine persönlichen Daten.
+Optional settings tried, groups, Back and confirmation
+Getestete Bedienhilfen, Gruppen, Zurück und Bestätigung
+
+Please share the saved report privately if available. No stopwatch needed.
+Gespeicherten Bericht bitte privat weitergeben. Keine Stoppuhr nötig.

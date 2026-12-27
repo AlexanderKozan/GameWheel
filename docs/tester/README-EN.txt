@@ -1,71 +1,99 @@
-GameWheel v0.3.0-alpha.1  |  Dragon Age: The Veilguard on PC
-One-handed input test  |  About 10–15 minutes
+GameWheel v0.4.0-alpha.1  |  Dragon Age: The Veilguard on PC
+Grid or Wheel?  |  About 10–15 minutes, with breaks whenever you want
 
-Use the existing F8 mouse button. Keep Feedback.txt handy, or give a verbal
-report. Save the diagnostic report before closing, even if no action works.
+Which layout feels easier with one hand? Accuracy and comfort matter more
+than speed. Use your usual Azeron mouse button for F8. No stopwatch needed.
+You can give feedback verbally or use Feedback.txt. No typing is required.
 
-1  Set up once
-Close older versions. Extract ALL files into a new folder. Start GameWheel.exe.
-This alpha is unsigned. If Windows warns, stop and check with the sender.
-You need no separate kit, installer, .NET download or JSON edits.
+1   Set up once
 
-Choose Dragon Age: The Veilguard, Active overlay, F8 and Compatible.
-Check that the launcher confirms F8. If unavailable, close other copies
-of GameWheel and retry. Keep your usual mouse and WASD setup.
-Choose Test command panel. Check these six labels and keys.
+Close older copies. Extract the entire ZIP into a NEW folder. Start
+GameWheel.exe. This alpha is unsigned. If Windows warns, stop and check
+with the sender. No installation, extra downloads or file edits are needed.
 
-  Jump        F          Dodge       Space        Interact   E
-  Map         M          Inventory   I            Pause      Esc
+Check these settings even if you have used GameWheel before. Saved choices
+from v0.3 can override the new defaults.
 
-Click any tile to close the preview. It sends nothing.
-Close and reopen GameWheel once. Check that your selections remain.
-If needed, reselect them and note the problem. Click Start diagnostics.
-Keep GameWheel open for the rest of the test. Recording starts only on request.
+    Profile        Dragon Age: The Veilguard
+    Panel mode     Active overlay
+    Hotkey         F8 (keep your existing mouse mapping and WASD)
+    Input preset   Scan code  ·  wait 150 ms  ·  hold 80 ms  (previous C)
 
-2  Check input outside the game
-Choose Open input test. While that window is active, press the F8 mouse
-button once, then click Jump. Expect KeyUp F above KeyDown F (newest first).
-KeyUp F8 is normal. Repeat separately for Map (M) and Inventory (I).
-Close only the test window. In a blank Notepad tab, use F8 before each of
-the same three tiles. Expect fmi, ignoring case. Do not save the text.
-If the keys are wrong or missing, go to step 5. Skip Notepad if unavailable.
+If F8 is unavailable, close other copies and retry. Check F8 is free in
+the game. Under Accessibility leave Group commands unchecked and Confirm
+before sending Off. Use Reset options then Apply for the standard sizes
+and position. If you need different sizes or contrast, apply them to both.
+Click Grid. Close and reopen the app once. Did it remember your choices?
 
-3  Compare presets in the game
-Use borderless windowed mode, outside combat on safe, flat ground. Save
-first. The game keeps running while the panel is open. Check that F8 is free
-and Jump is F. If practical, verify one normal jump without GameWheel.
-Use these presets in order. The two numbers mean wait after focus returns
-and minimum time the key stays down. Only change Input preset.
+2   Practise off-game with Grid, then Wheel
 
-  A  Compatible   Virtual key     150 ms / 80 ms
-  B  Original     Virtual key     Immediate tap, as in the previous alpha
-  C  Scan code    Scan code       150 ms / 80 ms
-  D  Extended     Scan code       300 ms / 150 ms
+Click Test command panel. This preview sends nothing. Pointing highlights
+a choice. Click once to choose it. No dragging or holding F8 is needed.
 
-For each preset:
-  • Return to the game. Release movement buttons and stand still.
-  • Press the mapped button. Check the free pointer, then click Cancel.
-  • Open again, click Jump once and wait two seconds. Record the response.
-  • If you can close the menus with your normal controls, try Map and
-    Inventory separately. Close each menu before the next attempt.
-  • Return to the launcher to change presets. Leave diagnostics on.
+    GRID    Left to right             WHEEL    From the top, clockwise
+    Jump F    Dodge Space  Interact E          Jump F        12 o'clock
+    Map M     Inventory I  Pause Esc           Dodge Space    2
+                                               Interact E     4
+    Cancel is the wide bottom bar.             Map M          6
+                                               Inventory I    8
+    On the Wheel, Cancel is in the middle.     Pause Esc     10
 
-If the panel is missing, do not click blindly. If the pointer is trapped,
-press the mapped button again to cancel. Stop on an unintended action,
-stuck key, loss of control or an unsafe situation. Go to step 5.
-A second F8 during a pending command cancels it. Give each action time.
+Click Cancel. Choose Open input test. With that window active, press F8
+and click Jump. Expect KeyUp F above KeyDown F (newest first). KeyUp F8
+is normal. Repeat with Map (M) and Inventory (I). Press F8 and click Cancel.
+No command key should appear. Try F8 twice to cancel as well.
+Close only the input test. Switch to Wheel and repeat this whole step.
+If a key is missing, wrong or repeated, skip the game and go to step 5.
 
-4  Ten consecutive attempts
-Choose the preset that worked best for Jump. Skip if none worked.
-From a standstill, open the panel and click Jump once. Wait for landing
-and normal control before the next attempt. Repeat up to ten times.
-Stop at the first failure. A pass is ten consecutive single jumps with
-no extra click, camera movement, stuck key or loss of control.
+3   Compare in the game
 
-5  Save before exiting
-Return to GameWheel. Choose Stop diagnostics, then Save diagnostic report.
-Use the suggested name and save locally. Fill in Feedback.txt if convenient.
-The report contains recent GameWheel actions, generated keys, timing, window
-dimensions and results. It excludes typed text and window titles. No upload
-is automatic. Review and share the report and observations privately.
-To roll back, close GameWheel and run the previous version in its own folder.
+Use borderless windowed mode. Save first. Stay on safe, flat ground away
+from combat. The game keeps running while the panel is open. If a panel is
+missing, do not click blindly. Press F8 again to cancel a visible panel.
+Stop if you feel discomfort, lose control, get a stuck key or trigger an
+unintended action. Go to step 5. An incomplete comparison is useful too.
+
+Choose Start diagnostics in GameWheel if comfortable. Leave it on for all
+four rounds. It measures time to choose a command. Use F8 only in the game
+during these rounds. Switch layouts by clicking Grid or Wheel in GameWheel,
+then return focus to the game. Change nothing else. Rest between rounds.
+
+    Round 1   Grid       Round 2   Wheel
+    Take a break.
+    Round 3   Wheel      Round 4   Grid
+
+In EACH round, start from the same spot and release movement controls.
+Open with F8 before every choice. Wait for landing or normal control
+before continuing. A second F8 during a pending action cancels it.
+
+    1. Cancel once. Is the pointer easy to find? Did the camera stay still?
+    2. Jump three times, reopening the panel for each single jump.
+    3. Open Map once. Close it with your usual controls.
+    4. Open Inventory once. Close it with your usual controls.
+
+Skip a menu on both layouts if you cannot close it comfortably.
+Note any extra clicks, missed commands, wrong choices or focus problems.
+After the rounds, choose Stop diagnostics. Save the report in step 5.
+The launcher shows each layout's median time and number of selections.
+Practice and cancellations are excluded. Only you can judge game results.
+
+4   Optional, after the comparison, in preview only
+
+Try Accessibility and Test command panel. Change one thing at a time.
+Try At pointer, a larger label or High contrast. Short wheel reach brings
+wedges closer to the center. The app leaves mouse sensitivity unchanged.
+Try Group commands and Marked commands under Confirm before sending.
+Click Apply. In preview choose Actions, Pause, Back, then Cancel.
+Try this in both layouts. Marked Pause should need an extra confirmation.
+Use Reset options then Apply to return to standard options, or keep your
+preferred setup. The selected layout stays in place.
+
+5   Save before closing
+
+Stop diagnostics if recording. Click Save diagnostic report and save the
+suggested file. If recording was off, just send your observations. Review
+and share privately with the developer along with Feedback.txt or your
+verbal feedback. No automatic upload. The report contains recent GameWheel
+choices, settings, timing, window sizes and input results. It excludes
+window titles and typed text. To roll back, close GameWheel and run the
+previous version from its own folder. Recheck its settings.

@@ -18,7 +18,8 @@ public enum PanelEvent
 // window titles, paths, typed keys or contents of the input test window.
 public sealed class Diagnostics
 {
-    private readonly Queue<string> entries = new();
+    private record Entry(string Text, CommandLayout? Layout, long Duration);
+    private readonly Queue<Entry> entries = new();
     public bool Recording { get; private set; }
     public int Count => entries.Count;
     public const int Limit = 1000;
@@ -57,6 +58,25 @@ public sealed class Diagnostics
         Append($"CommandSelected {name} key={tile.Key}");
     }
 
+    public void Layout(LayoutSettings value) =>
+        Append($"Layout {value.Layout} placement={value.Placement} size={value.PanelSize} " +
+            $"icons={value.IconSize} text={value.TextSize} reach={value.WheelReach} " +
+            $"background={value.Background} contrast={value.HighContrast} " +
+            $"groups={value.Grouped} confirm={value.Confirm}");
+
+    public void ChoiceTime(CommandLayout layout, PanelEvent source, PanelEvent result, long elapsedMs)
+    {
+        bool count = source == PanelEvent.ExternalWindow && result == PanelEvent.Selected;
+        Append($"Choice {layout} {source} {result} elapsed={elapsedMs}ms", count ? layout : null, elapsedMs);
+    }
+
+    public (int Count, double MedianMs) Summary(CommandLayout layout)
+    {
+        var times = entries.Where(e => e.Layout == layout).Select(e => e.Duration).Order().ToArray();
+        int n = times.Length;
+        return n == 0 ? (0, 0) : (n, times[(n - 1) / 2] / 2.0 + times[n / 2] / 2.0);
+    }
+
     public void Stroke(PanelEvent step, KeyStroke key, long elapsedMs) =>
         Append($"{step} vk={key.VirtualKey} scan={key.ScanCode} elapsed={elapsedMs}ms");
 
@@ -65,14 +85,25 @@ public sealed class Diagnostics
 
     public void Bounds(int width, int height) => Append($"Bounds {width}x{height}");
 
-    private void Append(string message)
+    private void Append(string message, CommandLayout? layout = null, long duration = 0)
     {
         if (!Recording) return;
         if (entries.Count == Limit) entries.Dequeue();
-        entries.Enqueue($"{DateTime.Now:HH:mm:ss.fff}  {message}");
+        entries.Enqueue(new($"{DateTime.Now:HH:mm:ss.fff}  {message}", layout, duration));
     }
 
-    public string Report() => string.Join(Environment.NewLine, entries.ToArray());
+    public string Report()
+    {
+        var lines = new List<string>();
+        foreach (var layout in Enum.GetValues<CommandLayout>())
+        {
+            var (count, median) = Summary(layout);
+            if (count > 0)
+                lines.Add(FormattableString.Invariant($"External choices {layout} count={count} median={median:0.#}ms"));
+        }
+        lines.AddRange(entries.Select(entry => entry.Text));
+        return string.Join(Environment.NewLine, lines);
+    }
 }
 
 public static class OverlayPolicy

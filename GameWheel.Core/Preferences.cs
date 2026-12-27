@@ -31,20 +31,20 @@ public sealed record Preferences(ProfileChoice Profile, OverlayMode Mode, InputP
         Converters = { new JsonStringEnumConverter(allowIntegerValues: false) }
     };
 
-    public Preferences SelectProfile(ProfileChoice choice)
+    public Preferences SelectProfile(ProfileChoice choice, Compatibility? defaults = null)
     {
         var next = this with { Profile = choice };
-        if (choice == ProfileChoice.DragonAge)
-            next = next with { Mode = OverlayMode.Active, Preset = InputPreset.Compatible };
-        if (choice is ProfileChoice.DragonAge or ProfileChoice.Skyrim && Hotkey == "F9")
+        if (defaults != null)
+            next = next with { Mode = defaults.Mode, Preset = defaults.Preset,
+                Hotkey = Hotkey == "F9" ? defaults.Hotkey : Hotkey };
+        if (choice == ProfileChoice.Skyrim && next.Hotkey == "F9")
             next = next with { Hotkey = "F8" };
         return next;
     }
 
     public static Preferences Read(string folder)
     {
-        var json = File.ReadAllText(Path.Combine(folder, "preferences.json"));
-        var value = JsonSerializer.Deserialize<Preferences>(json, Options) ?? throw new JsonException();
+        var value = ReadFile<Preferences>(folder, "preferences.json");
         if (!Enum.IsDefined(value.Profile) || !Enum.IsDefined(value.Mode) ||
             !Enum.IsDefined(value.Preset) || value.Language is not ("de" or "en"))
             throw new InvalidDataException("preferences");
@@ -52,14 +52,16 @@ public sealed record Preferences(ProfileChoice Profile, OverlayMode Mode, InputP
         return value;
     }
 
-    public void Save(string folder)
+    public void Save(string folder) => SaveFile(folder, "preferences.json", this);
+
+    internal static void SaveFile<T>(string folder, string name, T value)
     {
         Directory.CreateDirectory(folder);
-        var path = Path.Combine(folder, "preferences.json");
+        var path = Path.Combine(folder, name);
         var temporary = Path.Combine(folder, Path.GetRandomFileName());
         try
         {
-            File.WriteAllText(temporary, JsonSerializer.Serialize(this, Options));
+            File.WriteAllText(temporary, JsonSerializer.Serialize(value, Options));
             File.Move(temporary, path, overwrite: true);
         }
         finally
@@ -67,4 +69,8 @@ public sealed record Preferences(ProfileChoice Profile, OverlayMode Mode, InputP
             if (File.Exists(temporary)) File.Delete(temporary);
         }
     }
+
+    internal static T ReadFile<T>(string folder, string name) where T : class =>
+        JsonSerializer.Deserialize<T>(File.ReadAllText(Path.Combine(folder, name)), Options)
+        ?? throw new JsonException();
 }

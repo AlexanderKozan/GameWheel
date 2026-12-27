@@ -12,8 +12,12 @@ Manual profile selection, three panel modes and optional local reports. Active o
 
 Dragon Age bindings, saved settings, virtual-key and scan-code presets, generated command timing and cancellation during recovery or hold. See [architecture](Architecture.md) and [test instructions](tester/README-EN.txt).
 
-The in-game milestone is pending validation. Compare each preset with a verified physical action in a quiet location. Use the best working preset for ten consecutive single jumps. Record extra clicks, missed actions and control loss. Do not infer in-game success from Windows submission alone.
+The v0.3 tester reported ten consecutive successful jumps and working Map and Inventory in Dragon Age using Active overlay and preset C, Scan code at 150 ms / 80 ms. Extended also worked. Both virtual-key presets failed in that game. This is evidence for that setup only.
+
+## Milestone 4 — Accessible command wheel
+
+Compare the familiar grid with a clickable wheel using the same six commands, bindings and scan-code timing. Include optional categories, confirmation, personal presentation controls and per-layout selection timing. The English and German guides cover practice and matched rounds in Dragon Age. In-game comparison is pending.
 
 ## Later work
 
-Review the earliest failing stage and the tester's preferred response speed before changing defaults. Automatic game detection, a graphical profile editor, sustained commands, macros and controller emulation remain outside this release.
+Use the tester's comfort, accuracy, pointer visibility, fatigue and selection times to choose a preferred layout. Automatic game detection, a graphical profile editor, sustained commands, macros and controller emulation remain outside this release.

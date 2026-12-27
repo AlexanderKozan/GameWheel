@@ -16,6 +16,7 @@ public partial class MainWindow : Window
     private readonly InputController input;
     private readonly string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GameWheel");
     private LauncherViewModel labels = new(false);
+    private LayoutSettings layout = new();
     private Profile? profile;
     private PanelWindow? panel;
     private TestWindow? test;
@@ -56,6 +57,17 @@ public partial class MainWindow : Window
         Hotkeys.ItemsSource = Enumerable.Range(1, 11).Select(i => $"F{i}").ToArray();
         Hotkeys.SelectedItem = preferences.Hotkey;
         SetLanguage(preferences, false);
+        if (File.Exists(Path.Combine(folder, LayoutSettings.FileName)))
+        {
+            try { layout = LayoutSettings.Read(folder); }
+            catch (Exception error) when (FileError(error))
+            {
+                Warn(T("Layout unreadable. Using Grid.", "Layout nicht lesbar. Raster aktiv."));
+            }
+        }
+        updating = true;
+        (layout.Layout == CommandLayout.Grid ? GridLayout : WheelLayout).IsChecked = true;
+        updating = false;
     }
 
     private Preferences LoadPreferences()
@@ -127,16 +139,7 @@ public partial class MainWindow : Window
         if (updating || Profiles.SelectedIndex < 0 || Modes.SelectedIndex < 0 ||
             Presets.SelectedIndex < 0 || Hotkeys.SelectedIndex < 0) return;
         if (sender == Hotkeys) invalidSettings = false;
-        if (sender == Profiles)
-        {
-            var defaults = Selection.SelectProfile(Choice);
-            updating = true;
-            Modes.SelectedIndex = (int)defaults.Mode;
-            Presets.SelectedIndex = (int)defaults.Preset;
-            Hotkeys.SelectedItem = defaults.Hotkey;
-            updating = false;
-        }
-        Configure(true);
+        Configure(true, sender == Profiles);
     }
 
     private void Warn(string message)
@@ -145,18 +148,27 @@ public partial class MainWindow : Window
         SettingsWarning.Visibility = Visibility.Visible;
     }
 
-    private void Configure(bool persist)
+    private void Configure(bool persist, bool applyDefaults = false)
     {
         input.Cancel();
         panel?.Cancel();
+        try { profile = ReadProfile(Choice); }
+        catch (Exception error) when (FileError(error)) { profile = null; }
+        if (applyDefaults)
+        {
+            var defaults = Selection.SelectProfile(Choice, profile?.Defaults);
+            updating = true;
+            Modes.SelectedIndex = (int)defaults.Mode;
+            Presets.SelectedIndex = (int)defaults.Preset;
+            Hotkeys.SelectedItem = defaults.Hotkey;
+            updating = false;
+        }
         if (Choice == ProfileChoice.Skyrim && Hotkey == "F9")
         {
             updating = true;
             Hotkeys.SelectedItem = "F8";
             updating = false;
         }
-        try { profile = ReadProfile(Choice); }
-        catch (Exception error) when (FileError(error)) { profile = null; }
         Preview.IsEnabled = profile != null;
         Hint.Text = labels.ModeHint(Mode);
         Timing.Text = labels.TimingHint(Preset);
@@ -191,6 +203,7 @@ public partial class MainWindow : Window
     private void RecordConfiguration()
     {
         log.Configuration(Choice, Mode, Hotkey, Preset);
+        log.Layout(layout);
         if (invalidSettings) log.Record(PanelEvent.SettingsInvalid);
         if (profile == null) log.Record(PanelEvent.ProfileInvalid);
         if (registered != null) log.Record(PanelEvent.HotkeyRegistered);
@@ -220,6 +233,40 @@ public partial class MainWindow : Window
 
     private void ShowPreview(object sender, RoutedEventArgs e) => OpenPanel(true);
 
+    private void ChooseLayout(object sender, RoutedEventArgs e)
+    {
+        if (updating) return;
+        ApplyLayout(layout with { Layout = sender == GridLayout ? CommandLayout.Grid : CommandLayout.Wheel });
+    }
+
+    private void EditAppearance(object sender, RoutedEventArgs e)
+    {
+        input.Cancel();
+        panel?.Cancel();
+        saving = true;
+        try
+        {
+            var dialog = new AppearanceWindow(labels, layout) { Owner = this };
+            if (dialog.ShowDialog() == true) ApplyLayout(dialog.Options);
+        }
+        finally { saving = false; }
+    }
+
+    private void ApplyLayout(LayoutSettings value)
+    {
+        input.Cancel();
+        panel?.Cancel();
+        layout = value;
+        log.Layout(layout);
+        UpdateDiagnostics();
+        try { layout.Save(folder); }
+        catch (Exception error) when (FileError(error))
+        {
+            Warn(T("Cannot save layout. Changes apply to this session only.",
+                "Layout nicht gespeichert. Änderungen gelten nur für diese Sitzung."));
+        }
+    }
+
     private void OpenPanel(bool preview)
     {
         if (panel != null || profile == null || input.Busy) return;
@@ -235,11 +282,12 @@ public partial class MainWindow : Window
             log.Record(PanelEvent.LauncherIgnored);
             return;
         }
-        if (!preview)
-            log.Record(test != null && new WindowInteropHelper(test).Handle == target.Handle
-                ? PanelEvent.TestWindow : PanelEvent.ExternalWindow);
+        var origin = preview ? PanelEvent.PreviewRequested :
+            test != null && new WindowInteropHelper(test).Handle == target.Handle
+                ? PanelEvent.TestWindow : PanelEvent.ExternalWindow;
+        if (!preview) log.Record(origin);
         var preset = Preset;
-        panel = new PanelWindow(profile, german, target, Mode, log, preview, (result, tile) =>
+        panel = new PanelWindow(profile, german, target, Mode, log, origin, layout, (result, tile) =>
         {
             panel = null;
             if (tile != null) input.Start(target, tile, preset);
@@ -275,6 +323,14 @@ public partial class MainWindow : Window
         Save.IsEnabled = log.Count > 0;
         Counter.Text = log.Recording ? T("● Recording", "● Aufnahme") : T("Off", "Aus");
         Notice.Text = log.Count == 0 ? "" : T($"{log.Count} events in memory", $"{log.Count} Ereignisse im Speicher");
+        var grid = log.Summary(CommandLayout.Grid);
+        var wheel = log.Summary(CommandLayout.Wheel);
+        Comparison.Text = grid.Count + wheel.Count == 0 ? "" :
+            T("Median selection time", "Mittlere Auswahlzeit (Median)") +
+            $"   ·   {labels.Grid} {Duration(grid)}   ·   {labels.Wheel} {Duration(wheel)}";
+
+        static string Duration((int Count, double MedianMs) value) =>
+            value.Count == 0 ? "—" : $"{value.MedianMs / 1000:0.00} s ({value.Count})";
     }
 
     private void Export(object sender, RoutedEventArgs e)

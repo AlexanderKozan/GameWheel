@@ -8,6 +8,28 @@ public sealed class LauncherViewModel(bool german)
     public string ProfileLabel => Text("Profile", "Profil");
     public string ModeLabel => Text("Panel mode", "Anzeigemodus");
     public string KeyLabel => Text("Hotkey", "Taste");
+    public string Grid => Text("Grid", "Raster");
+    public string Wheel => Text("Wheel", "Rad");
+    public string Appearance => Text("Accessibility", "Bedienhilfen");
+    public string Position => Text("Panel position", "Menüposition");
+    public string PanelSize => Text("Panel size", "Menügröße");
+    public string IconSize => Text("Icon size", "Symbolgröße");
+    public string TextSize => Text("Label size", "Schriftgröße");
+    public string Contrast => Text("High contrast", "Hoher Kontrast");
+    public string Grouped => Text("Group commands", "Befehle gruppieren");
+    public string Background => Text("Background opacity", "Deckkraft");
+    public string[] Opacities => ["100 %", "85 %", "70 %"];
+    public string Reach => Text("Wheel reach", "Weg zum Rad");
+    public string Confirm => Text("Confirm before sending", "Vor dem Senden bestätigen");
+    public string[] Confirmations => [Text("Off", "Aus"), Text("Marked commands", "Markierte Befehle"), Text("All commands", "Alle Befehle")];
+    public string[] Positions => [Text("Use panel mode", "Wie Anzeigemodus"), Text("Screen center", "Bildschirmmitte"), Text("At pointer", "Am Mauszeiger")];
+    public string[] Sizes => [Text("Small", "Klein"), "Normal", Text("Large", "Groß")];
+    public string[] Distances => [Text("Short", "Kurz"), "Normal", Text("Long", "Lang")];
+    public string OptionsHint => Text("Short reach brings sectors closer to the center. High contrast uses solid colors. Grouping requires profile categories.",
+        "Kurzer Weg bringt die Segmente näher zur Mitte. Hoher Kontrast nutzt volle Deckkraft. Gruppierung erfordert Kategorien im Profil.");
+    public string Apply => Text("Apply", "Übernehmen");
+    public string Cancel => Text("Cancel", "Abbrechen");
+    public string Reset => Text("Reset options", "Zurücksetzen");
     public string[] Profiles => [Text("Demonstration", "Demo"), "Skyrim", Text("Personal", "Persönlich"), "Dragon Age: The Veilguard"];
     public string PresetLabel => Text("Input preset", "Eingabeprofil");
     public string[] Presets => ["Original", Text("Compatible", "Kompatibel"), Text("Scan code", "Scancode"), Text("Extended", "Verlängert")];
@@ -30,9 +52,9 @@ public sealed class LauncherViewModel(bool german)
     {
         OverlayMode.Active => Text("The panel takes focus and returns it before sending input.",
             "Das Menü übernimmt den Fokus und gibt ihn vor der Eingabe zurück."),
-        OverlayMode.Screen => Text("Centers on the target monitor. The game keeps focus.",
-            "Das Menü erscheint in der Bildschirmmitte. Das Spiel behält den Fokus."),
-        _ => Text("Centers over the target window. The game keeps focus.",
-            "Das Menü erscheint über dem Zielfenster. Das Spiel behält den Fokus.")
+        OverlayMode.Screen => Text("The game keeps focus. Default position is the screen center.",
+            "Das Spiel behält den Fokus. Standardposition ist die Bildschirmmitte."),
+        _ => Text("The game keeps focus. Default position is the window center.",
+            "Das Spiel behält den Fokus. Standardposition ist die Fenstermitte.")
     };
 }

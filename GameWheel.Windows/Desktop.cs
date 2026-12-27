@@ -8,6 +8,8 @@ public readonly record struct Target(nint Handle, uint Process, uint Thread)
     public bool IsForeground => Handle != 0 && Desktop.Capture() == this;
 }
 
+public readonly record struct Placement(int X, int Y, int Left, int Top, int Width, int Height);
+
 public static class Desktop
 {
     public const int HotkeyMessage = 0x0312;
@@ -37,24 +39,35 @@ public static class Desktop
         return target.IsForeground;
     }
 
-    public static bool Center(Target target, nint panel, OverlayMode mode, Diagnostics log)
+    public static Placement? Locate(Target target, OverlayMode mode, PanelPlacement placement, Diagnostics log)
     {
-        Rect bounds;
-        if (mode == OverlayMode.Screen)
-        {
-            var info = new MonitorInfo { Size = Marshal.SizeOf<MonitorInfo>() };
-            if (!GetMonitorInfoW(MonitorFromWindow(target.Handle, 2), ref info)) return false;
-            bounds = info.Monitor;
-        }
-        else if (!GetWindowRect(target.Handle, out bounds)) return false;
-
-        if (!GetWindowRect(panel, out var size)) return false;
+        var info = new MonitorInfo { Size = Marshal.SizeOf<MonitorInfo>() };
+        if (!GetMonitorInfoW(MonitorFromWindow(target.Handle, 2), ref info)) return null;
+        var bounds = info.Monitor;
+        if (placement == PanelPlacement.Automatic && mode != OverlayMode.Screen &&
+            !GetWindowRect(target.Handle, out bounds)) return null;
         log.Bounds(bounds.Width, bounds.Height);
+        int x = bounds.Left + bounds.Width / 2;
+        int y = bounds.Top + bounds.Height / 2;
+        if (placement == PanelPlacement.Pointer && GetCursorPos(out var pointer))
+        {
+            x = pointer.X;
+            y = pointer.Y;
+        }
+        var work = info.Work;
+        return new(x, y, work.Left, work.Top, work.Width, work.Height);
+    }
 
-        int x = bounds.Left + (bounds.Width - size.Width) / 2;
-        int y = bounds.Top + (bounds.Height - size.Height) / 2;
+    public static bool Position(nint panel, Placement placement)
+    {
+        if (!GetWindowRect(panel, out var size)) return false;
+        int x = PanelPosition.Origin(placement.X, size.Width, placement.Left, placement.Left + placement.Width);
+        int y = PanelPosition.Origin(placement.Y, size.Height, placement.Top, placement.Top + placement.Height);
         return SetWindowPos(panel, 0, x, y, 0, 0, 0x0015); // NOSIZE | NOZORDER | NOACTIVATE
     }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Point { public int X, Y; }
 
     [StructLayout(LayoutKind.Sequential)]
     private struct Rect
@@ -73,6 +86,7 @@ public static class Desktop
     }
 
     [DllImport("user32")] private static extern nint MonitorFromWindow(nint hwnd, uint flags);
+    [DllImport("user32")] private static extern bool GetCursorPos(out Point point);
     [DllImport("user32", ExactSpelling = true)] private static extern bool GetMonitorInfoW(nint monitor, ref MonitorInfo info);
     [DllImport("user32", SetLastError = true)] private static extern bool RegisterHotKey(nint hwnd, int id, uint modifiers, uint key);
     [DllImport("user32")] private static extern bool UnregisterHotKey(nint hwnd, int id);

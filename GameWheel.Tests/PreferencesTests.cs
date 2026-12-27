@@ -6,6 +6,7 @@ namespace GameWheel.Tests;
 
 public sealed class PreferencesTests : IDisposable
 {
+    private static Profile DragonAge => Configuration.ReadProfile(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "dragon-age.json")));
     private readonly DirectoryInfo folder = Directory.CreateTempSubdirectory("GameWheelTests-");
     private readonly Preferences original = new(ProfileChoice.Personal, OverlayMode.Standard, InputPreset.Original, "F9", "de");
 
@@ -22,8 +23,8 @@ public sealed class PreferencesTests : IDisposable
     [Fact]
     public void SelectingDragonAgeAppliesDefaultsButReloadPreservesChanges()
     {
-        var game = original.SelectProfile(ProfileChoice.DragonAge);
-        Assert.Equal(new Preferences(ProfileChoice.DragonAge, OverlayMode.Active, InputPreset.Compatible, "F8", "de"), game);
+        var game = original.SelectProfile(ProfileChoice.DragonAge, DragonAge.Defaults);
+        Assert.Equal(new Preferences(ProfileChoice.DragonAge, OverlayMode.Active, InputPreset.ScanCode, "F8", "de"), game);
         game.Save(folder.FullName);
         var changed = game with { Mode = OverlayMode.Screen, Hotkey = "F7", Preset = InputPreset.Extended, Language = "en" };
         changed.Save(folder.FullName);
@@ -35,7 +36,7 @@ public sealed class PreferencesTests : IDisposable
     {
         var legacy = Path.Combine(folder.FullName, "settings.json");
         File.WriteAllText(legacy, "existing");
-        var game = (original with { Hotkey = "F6" }).SelectProfile(ProfileChoice.DragonAge);
+        var game = (original with { Hotkey = "F6" }).SelectProfile(ProfileChoice.DragonAge, DragonAge.Defaults);
         game.Save(folder.FullName);
         Assert.Equal("F6", game.Hotkey);
         Assert.Equal("existing", File.ReadAllText(legacy));
